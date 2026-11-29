@@ -63,9 +63,9 @@ function syncRunning() {
   if (!ctx) return;
   clearTimeout(suspendTimer);
   if (!useSound.getState().muted && !document.hidden) {
-    if (ctx.state !== 'running') void ctx.resume();
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
   } else {
-    suspendTimer = window.setTimeout(() => void ctx?.suspend(), 300);
+    suspendTimer = window.setTimeout(() => ctx?.suspend().catch(() => {}), 300);
   }
 }
 
