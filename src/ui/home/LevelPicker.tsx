@@ -1,11 +1,12 @@
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, Check, RotateCcw } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { openLevel } from '../../game/actions';
-import { useProgress } from '../../game/progress';
+import { resetCleared, useProgress } from '../../game/progress';
 import { useGame } from '../../game/store';
 import { useT } from '../../i18n/i18n';
 import { GROUPS, levelNumber, levels } from '../../levels/catalog';
 import { groupName, localizeLevel } from '../../levels/localize';
-import { button } from '../classes';
+import { BUTTON, button } from '../classes';
 import { Overlay } from '../Dialog';
 
 export function LevelPicker({ open }: { open: boolean }) {
@@ -58,6 +59,36 @@ export function LevelPicker({ open }: { open: boolean }) {
           </section>
         ))}
       </div>
+      <div className="flex justify-center border-t border-line px-4 py-2.5">
+        <ResetProgress any={done > 0} />
+      </div>
     </Overlay>
+  );
+}
+
+const CONFIRM_MS = 3000;
+
+function ResetProgress({ any }: { any: boolean }) {
+  const tr = useT();
+  const [confirming, setConfirming] = useState(false);
+  useEffect(() => {
+    if (!confirming) return;
+    const t = setTimeout(() => setConfirming(false), CONFIRM_MS);
+    return () => clearTimeout(t);
+  }, [confirming]);
+  return (
+    <button
+      className={`${BUTTON} border border-transparent px-3.5 py-1.5 text-sm font-medium ${confirming ? 'bg-fail text-white' : 'text-muted enabled:hover:bg-shade/6 enabled:hover:text-ink'}`}
+      disabled={!any}
+      title={tr.home.resetTitle}
+      onClick={() => {
+        if (!confirming) return setConfirming(true);
+        resetCleared();
+        setConfirming(false);
+      }}
+    >
+      <RotateCcw size={14} strokeWidth={2.4} aria-hidden />
+      {confirming ? tr.home.resetConfirm : tr.home.reset}
+    </button>
   );
 }
