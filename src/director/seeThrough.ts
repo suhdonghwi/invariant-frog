@@ -33,7 +33,6 @@ export function previewHop(s: State, fade = 1, ring = true): FrogSim {
   const f = raiseSeeThrough(s, fade);
   const [tx, ty] = tileOf(L, hop(L, s));
   hopArcs.add({ frog: f, tx, ty, t0: sceneNow() + SEE_THROUGH_RISE + ARC_AFTER_RISE, ring });
-  after(ms(SEE_THROUGH_RISE + ARC_AFTER_RISE + ARC_DRAW), () => ring && frogWorld.frogs.includes(f) && sfx.landing());
   return f;
 }
 

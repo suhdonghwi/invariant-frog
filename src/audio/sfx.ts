@@ -19,7 +19,7 @@ const TICK_BASE = 1000;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
-type Role = 'hop' | 'land' | 'hatch' | 'slab' | 'seeThrough' | 'landing' | 'ruleHolds' | 'fail' | 'cleared' | 'goal' | 'error' | 'button' | 'home' | 'hover';
+type Role = 'hop' | 'land' | 'hatch' | 'slab' | 'seeThrough' | 'ruleHolds' | 'fail' | 'cleared' | 'goal' | 'error' | 'home';
 
 const GAIN_DB: Record<Role, number> = {
   hop: -8,
@@ -27,15 +27,12 @@ const GAIN_DB: Record<Role, number> = {
   hatch: 1,
   slab: 3,
   seeThrough: -16,
-  landing: -19.5,
   ruleHolds: -19,
   fail: -4,
   cleared: -6.5,
   goal: -8,
   error: -10,
-  button: 1.5,
   home: 0.5,
-  hover: 2,
 };
 
 const sounds = new Map<string, AudioBuffer[]>();
@@ -206,10 +203,6 @@ export const sfx = {
     if (gap('home', 120)) play('home');
   },
 
-  hover() {
-    if (gap('hover', 40)) play('hover');
-  },
-
   ticks(offsets: readonly number[]) {
     const c = live();
     if (!c) return;
@@ -217,10 +210,6 @@ export const sfx = {
       const freq = TICK_BASE * semitones(ladder(step));
       blip(c, freq, c.currentTime + Math.max(0, offset), TICK_GAIN, 0.004, 0.07, 0.08);
     });
-  },
-
-  landing() {
-    if (gap('landing', 120)) play('landing');
   },
 
   seeThrough() {
@@ -233,7 +222,4 @@ if (typeof window !== 'undefined') {
     window.addEventListener(type, start, { capture: true });
   }
   document.addEventListener('visibilitychange', syncRunning);
-  document.addEventListener('click', (e) => {
-    if (e.target instanceof Element && e.target.closest('button')) play('button');
-  });
 }
