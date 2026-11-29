@@ -16,6 +16,7 @@ export function setMuted(muted: boolean) {
 const VOLUME = 0.6;
 const TICK_GAIN = 0.11;
 const TICK_BASE = 1000;
+const TICK_TOP = 9;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
@@ -206,9 +207,11 @@ export const sfx = {
   ticks(offsets: readonly number[]) {
     const c = live();
     if (!c) return;
-    offsets.forEach((offset, step) => {
-      const freq = TICK_BASE * semitones(ladder(step));
-      blip(c, freq, c.currentTime + Math.max(0, offset), TICK_GAIN, 0.004, 0.07, 0.08);
+    const spread = Math.min(1, TICK_TOP / Math.max(1, offsets.length - 1));
+    const gain = TICK_GAIN * Math.min(1, Math.sqrt(TICK_TOP / Math.max(1, offsets.length - 1)));
+    offsets.forEach((offset, k) => {
+      const freq = TICK_BASE * semitones(ladder(Math.round(k * spread)));
+      blip(c, freq, c.currentTime + Math.max(0, offset), gain, 0.004, 0.07, 0.08);
     });
   },
 
