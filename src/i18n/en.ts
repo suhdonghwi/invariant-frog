@@ -240,7 +240,7 @@ export const en = {
     hatchTen: 'Hatch ten eggs',
     allTen: 'All ten frogs stopped on a goal, which means the program works for `n` = 0 to 9.',
     endless:
-      'But that was only ten inputs. `n` can be any number, so the eggs never end: however many you test, infinitely many are left.\n\n**So how can we be sure the program works for every egg?**',
+      'But that was only ten inputs. `n` can be any number, so the eggs never end: however many you test, infinitely many are left.\n\n**So how can we be sure the program works for any input?**',
     testedTag: 'tested: n = 0 to 9',
     endlessTag: 'more eggs, never ending',
     detour: 'There is a way to be sure about every egg without hatching infinitely many of them. Let’s leave our loop for a moment.',
