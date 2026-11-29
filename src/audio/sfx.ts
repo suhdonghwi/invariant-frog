@@ -14,13 +14,12 @@ export function setMuted(muted: boolean) {
 }
 
 const VOLUME = 0.6;
-const TICK_GAIN = 0.11;
-const TICK_BASE = 1000;
-const TICK_TOP = 9;
+const DING_GAIN = 0.25;
+const DING_FREQ = 1000;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
-type Role = 'hop' | 'land' | 'hatch' | 'slab' | 'seeThrough' | 'ruleHolds' | 'fail' | 'cleared' | 'goal' | 'error' | 'home';
+type Role = 'hop' | 'land' | 'hatch' | 'slab' | 'seeThrough' | 'ruleHolds' | 'fail' | 'cleared' | 'error' | 'home';
 
 const GAIN_DB: Record<Role, number> = {
   hop: -2.5,
@@ -31,7 +30,6 @@ const GAIN_DB: Record<Role, number> = {
   ruleHolds: -19,
   fail: -4,
   cleared: -6.5,
-  goal: -7.4,
   error: -10,
   home: 0.5,
 };
@@ -192,10 +190,6 @@ export const sfx = {
     play('cleared');
   },
 
-  goal() {
-    play('goal');
-  },
-
   error() {
     play('error');
   },
@@ -204,15 +198,9 @@ export const sfx = {
     if (gap('home', 120)) play('home');
   },
 
-  ticks(offsets: readonly number[]) {
+  ding(at: number) {
     const c = live();
-    if (!c) return;
-    const spread = Math.min(1, TICK_TOP / Math.max(1, offsets.length - 1));
-    const gain = TICK_GAIN * Math.min(1, Math.sqrt(TICK_TOP / Math.max(1, offsets.length - 1)));
-    offsets.forEach((offset, k) => {
-      const freq = TICK_BASE * semitones(ladder(Math.round(k * spread)));
-      blip(c, freq, c.currentTime + Math.max(0, offset), gain, 0.004, 0.07, 0.08);
-    });
+    if (c) blip(c, DING_FREQ, c.currentTime + Math.max(0, at), DING_GAIN, 0.004, 0.07, 0.08);
   },
 
   seeThrough() {
