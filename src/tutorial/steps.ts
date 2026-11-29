@@ -108,19 +108,19 @@ export const STEPS: Step[] = [
     run: (gen) => beat(gen, useSolver.getState().status === 'failed' ? `${T().hello}\n\n${t().home.checkerUnavailable}` : T().hello, { label: T().letsGo, settle: 0 }),
   },
   {
-    scene: { reveal: {}, labels: [[0, 3]] },
+    scene: { reveal: {}, labels: [[0, 4]] },
     run: (gen) =>
       beat(gen, T().frog, {
         prepare: async () => {
           useGame.getState().setReveal(SHOW_AXES);
           useGame.setState({ frogTags: true });
-          hatch(st(0, 3));
+          hatch(st(0, 4));
           await sleep(HATCHED_MS);
         },
       }),
   },
   {
-    scene: { reveal: SHOW_AXES, frogs: [[0, 3]], tags: true, labels: [[0, 3]] },
+    scene: { reveal: SHOW_AXES, frogs: [[0, 4]], tags: true, labels: [[0, 4]] },
     run: (gen) =>
       beat(gen, T().program, {
         spot: 'code',
@@ -128,7 +128,7 @@ export const STEPS: Step[] = [
       }),
   },
   {
-    scene: { reveal: SHOW_CODE, frogs: [[0, 3]], tags: true, labels: [[0, 3], [3, 3]] },
+    scene: { reveal: SHOW_CODE, frogs: [[0, 4]], tags: true, labels: [[0, 4], [4, 4]] },
     run: async (gen) => {
       useGame.getState().setReveal(SHOW_STEP);
       allow({ step: true });
@@ -142,16 +142,16 @@ export const STEPS: Step[] = [
     },
   },
   {
-    scene: { reveal: SHOW_RUN, frogs: [[3, 3]], tags: true, labels: [[3, 3]] },
+    scene: { reveal: SHOW_RUN, frogs: [[4, 4]], tags: true, labels: [[4, 4]] },
     run: (gen) =>
       beat(gen, T().stops, {
         prepare: () => useGame.getState().setReveal(SHOW_STOPS),
         settle: ms(HOLD),
-        callouts: [{ x: 3, y: 3, text: T().stopsTag, tone: 'info' }],
+        callouts: [{ x: 4, y: 4, text: T().stopsTag, tone: 'info' }],
       }),
   },
   {
-    scene: { reveal: SHOW_STOPS, frogs: [[3, 3]], tags: true, focus: [[0, 0], [0, 4], [3, 3]] },
+    scene: { reveal: SHOW_STOPS, frogs: [[4, 4]], tags: true, focus: [[0, 0], [0, 4], [4, 4]] },
     run: (gen) =>
       beat(gen, T().eggs, {
         lines: [2, 4],
@@ -165,20 +165,20 @@ export const STEPS: Step[] = [
       }),
   },
   {
-    scene: { reveal: SHOW_EGGS, frogs: [[3, 3]], focus: BOARD },
+    scene: { reveal: SHOW_EGGS, frogs: [[4, 4]], focus: BOARD },
     run: (gen) =>
       beat(gen, T().goals, {
         lines: [9],
-        callouts: [{ x: 3, y: 3, text: T().goalsTag, tone: 'good' }],
+        callouts: [{ x: 4, y: 4, text: T().goalsTag, tone: 'good' }],
         prepare: () => {
-          if (!frogWorld.frogs.some((f) => f.kind === 'real')) placeFrog(st(3, 3));
+          if (!frogWorld.frogs.some((f) => f.kind === 'real')) placeFrog(st(4, 4));
           useGame.getState().setReveal(WORLD);
         },
         settle: ms(HOLD),
       }),
   },
   {
-    scene: { reveal: WORLD, frogs: [[3, 3]], focus: [...BOARD, [3, 1]] },
+    scene: { reveal: WORLD, frogs: [[4, 4]], focus: [...BOARD, [3, 1]] },
     run: async (gen) => {
       await beat(gen, T().bug, {
         prepare: () => useGame.setState({ failMark: { x: 3, y: 1, label: T().bugTag, t0: sceneNow() } }),
