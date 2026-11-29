@@ -25,7 +25,7 @@ export function LevelPicker({ open }: { open: boolean }) {
           {done}/{levels.length}
         </span>
       </div>
-      <div className="overflow-y-auto px-4 pt-1 pb-5">
+      <div className="overflow-y-auto px-4 pt-1 pb-4">
         {GROUPS.map((g) => (
           <section key={g.name}>
             <h3 className="mt-4 mb-2 flex items-baseline justify-between px-1 font-display text-md font-semibold">
@@ -58,9 +58,9 @@ export function LevelPicker({ open }: { open: boolean }) {
             </div>
           </section>
         ))}
-      </div>
-      <div className="flex justify-center border-t border-line px-4 py-2.5">
-        <ResetProgress any={done > 0} />
+        <div className="mt-4 flex justify-center">
+          <ResetProgress any={done > 0} />
+        </div>
       </div>
     </Overlay>
   );
