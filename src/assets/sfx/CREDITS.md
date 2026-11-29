@@ -9,7 +9,6 @@ From [Material Design sound resources](https://m2.material.io/design/sound/sound
 | File | Original |
 |------|----------|
 | `cleared.m4a` | `hero_simple-celebration-01` |
-| `goal.m4a` | `notification_simple-01` |
 | `home.m4a` | `navigation_backward-selection-minimal` |
 
 ## CC0
@@ -20,4 +19,4 @@ From [Material Design sound resources](https://m2.material.io/design/sound/sound
 | `slab.m4a` | [Bubble_5](https://freesound.org/people/BenParamoreAudio/sounds/868713/) | BenParamoreAudio (Freesound) |
 | `seeThrough.m4a` | `maximize_006.ogg`, [Interface Sounds](https://kenney.nl/assets/interface-sounds) | Kenney |
 
-`ruleHolds.m4a`, `fail.m4a` and `error.m4a` are synthesized for this game.
+`ruleHolds.m4a`, `fail.m4a`, `error.m4a` and `goal.m4a` are synthesized for this game.

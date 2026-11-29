@@ -14,7 +14,7 @@ export function setMuted(muted: boolean) {
 }
 
 const VOLUME = 0.6;
-const TICK_GAIN = 0.05;
+const TICK_GAIN = 0.11;
 const TICK_BASE = 1000;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
@@ -22,15 +22,15 @@ const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'd
 type Role = 'hop' | 'land' | 'hatch' | 'slab' | 'seeThrough' | 'ruleHolds' | 'fail' | 'cleared' | 'goal' | 'error' | 'home';
 
 const GAIN_DB: Record<Role, number> = {
-  hop: -8,
-  land: -5.2,
-  hatch: 1,
+  hop: 4.5,
+  land: -2.6,
+  hatch: -4,
   slab: 3,
   seeThrough: -16,
   ruleHolds: -19,
   fail: -4,
   cleared: -6.5,
-  goal: -8,
+  goal: -7.4,
   error: -10,
   home: 0.5,
 };
