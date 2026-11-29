@@ -126,8 +126,8 @@ function sweep(tiles: RegionTile[], camera: THREE.Camera): Sweep {
   const [lo, hi] = [along(pick[0]), along(pick[n - 1])];
   const delays = all.map((i) => (hi > lo ? span * THREE.MathUtils.clamp((along(i) - lo) / (hi - lo), 0, 1) : 0));
   pick.forEach((i, rank) => (delays[i] = at(rank)));
-  const count = Math.min(TICKS, n);
-  const ticks = Array.from({ length: count }, (_, k) => (count > 1 ? (span * k) / (count - 1) : 0) + POP);
+  const stride = Math.max(1, Math.ceil((n - 1) / (TICKS - 1)));
+  const ticks = Array.from({ length: Math.floor((n - 1) / stride) + 1 }, (_, k) => at(k * stride) + POP);
   return { delays, ticks, span };
 }
 
