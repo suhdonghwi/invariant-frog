@@ -259,7 +259,8 @@ export const en = {
     draw: 'This time, you draw the area. Type any condition on `i` and `n`: the tiles where it’s true rise as **slabs**.\n\nTry something like `i == 2`, `i % 2 == 0` or `i < n`.',
     askInitialization: '**Rule 1 · Initialization:** every egg must be on your area.\n\nChange your area so **every egg is on it**, then press **Check**.',
     nudgeInitialization: 'Every egg has the same `i`. What is it?',
-    passedInitialization: 'Correct! Every egg is on your area: **Initialization** holds.',
+    passedInitialization:
+      'Correct! Every egg is on your area: **Initialization** holds.\n\nThe checker doesn’t need to run the program. It reasons about your formula, like solving an equation, to check that the rule holds on every tile of your area.',
     questionInitialization: 'Is every egg on it?',
     afterDemoInitialization: (mine: string) => `\`i == n\` only covers the egg at \`n = 0\`, while yours, ${mine}, covers every egg.`,
     afterOwnInitialization: (mine: string) => `Your first try left some eggs off the area, but ${mine} covers every egg.`,
@@ -270,7 +271,7 @@ export const en = {
     seeThroughMaintenance:
       'The checker put a see-through frog there. It doesn’t matter whether a real frog ever gets there: your area claims one could.',
     passedMaintenance:
-      'Correct! Every hop lands on your area: **Maintenance** holds.\n\nThe see-through frogs are just a few examples the checker put on your area. It never runs real frogs and doesn’t try tiles one by one: it reasons about your formula, like solving an equation, so it covers every tile of your area at once.',
+      'Correct! Every hop lands on your area: **Maintenance** holds.',
     questionMaintenance: 'Does every hop from the area land on the area?',
 
     together:
