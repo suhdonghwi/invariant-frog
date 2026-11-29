@@ -1,4 +1,3 @@
-import { sfx } from '../../audio/sfx';
 import type { State } from '../../lang/ast';
 import { holds } from '../../lang/eval';
 import { inputsOf, planeKey } from '../../levels/inputs';
@@ -133,7 +132,6 @@ class FrogWorld {
   }
 
   landOnGoal(f: FrogSim) {
-    if (f.kind === 'real') sfx.goal();
     goalEvents.push(f.x, f.y, f.plane);
     f.cheerT0 = sceneNow();
   }
