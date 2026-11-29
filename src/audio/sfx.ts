@@ -1,7 +1,6 @@
 import { create } from 'zustand';
 import { RISE } from '../motion';
 import { storage } from '../storage';
-import { playSiren } from './sirens';
 
 const MUTE_KEY = 'invariant-frog:muted';
 
@@ -15,21 +14,28 @@ export function setMuted(muted: boolean) {
 }
 
 const VOLUME = 0.6;
-const SIREN_GAIN = 0.06;
 const TICK_GAIN = 0.05;
 const TICK_BASE = 1000;
-const LANDING_GAIN = 0.05;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
-type Role = 'hop' | 'land' | 'slab' | 'fail' | 'cleared';
+type Role = 'hop' | 'land' | 'hatch' | 'slab' | 'seeThrough' | 'landing' | 'ruleHolds' | 'fail' | 'cleared' | 'goal' | 'error' | 'button' | 'home' | 'hover';
 
-const GAIN: Record<Role, number> = {
-  hop: 0.4,
-  land: 0.55,
-  slab: 0.3,
-  fail: 0.4,
-  cleared: 0.45,
+const GAIN_DB: Record<Role, number> = {
+  hop: -8,
+  land: -5.2,
+  hatch: 1,
+  slab: 3,
+  seeThrough: -16,
+  landing: -19.5,
+  ruleHolds: -19,
+  fail: -4,
+  cleared: -6.5,
+  goal: -8,
+  error: -10,
+  button: 1.5,
+  home: 0.5,
+  hover: 2,
 };
 
 const sounds = new Map<string, AudioBuffer[]>();
@@ -78,18 +84,19 @@ function live(): AudioContext | null {
   return ctx && ctx.state === 'running' && !useSound.getState().muted ? ctx : null;
 }
 
-function play(role: Role, { gain = 1, rate = 1, at = 0 }: { gain?: number; rate?: number; at?: number } = {}) {
+function play(role: Role, { gain = 1, rate = 1, at = 0 }: { gain?: number; rate?: number; at?: number } = {}): AudioBufferSourceNode | null {
   const c = live();
   const bufs = sounds.get(role);
-  if (!c || !bufs) return;
+  if (!c || !bufs) return null;
   const buf = bufs[Math.floor(Math.random() * bufs.length)];
   const src = c.createBufferSource();
   src.buffer = buf;
   src.playbackRate.value = rate;
   const g = c.createGain();
-  g.gain.value = GAIN[role] * gain;
+  g.gain.value = 10 ** (GAIN_DB[role] / 20) * gain;
   src.connect(g).connect(master!);
   src.start(c.currentTime + at);
+  return src;
 }
 
 function blip(c: AudioContext, freq: number, at: number, gain: number, attack: number, decay: number, length: number) {
@@ -147,6 +154,9 @@ const TOP_STEP = 7;
 let hopStep = 0;
 let lastHop = -Infinity;
 
+const HOLDS_DELAY = 0.05;
+let holds: AudioBufferSourceNode | null = null;
+
 export const sfx = {
   hop(count: number) {
     const now = performance.now();
@@ -161,7 +171,7 @@ export const sfx = {
 
   hatch() {
     if (!gap('hatch', 40)) return;
-    play('hop', { gain: 0.6, rate: semitones(7), at: 0.2 });
+    play('hatch', { at: 0.2 });
   },
 
   slabs(rising: readonly number[], sinking: readonly number[]) {
@@ -174,8 +184,30 @@ export const sfx = {
     play('fail');
   },
 
+  ruleHolds() {
+    holds = play('ruleHolds', { at: HOLDS_DELAY });
+  },
+
   cleared() {
+    holds?.stop();
+    holds = null;
     play('cleared');
+  },
+
+  goal() {
+    play('goal');
+  },
+
+  error() {
+    play('error');
+  },
+
+  home() {
+    if (gap('home', 120)) play('home');
+  },
+
+  hover() {
+    if (gap('hover', 40)) play('hover');
   },
 
   ticks(offsets: readonly number[]) {
@@ -188,20 +220,11 @@ export const sfx = {
   },
 
   landing() {
-    const c = live();
-    if (!c || !gap('landing', 120)) return;
-    const at = c.currentTime;
-    blip(c, 1568, at, LANDING_GAIN, 0.006, 0.18, 0.2);
-    blip(c, 2349, at + 0.07, LANDING_GAIN, 0.006, 0.18, 0.2);
+    if (gap('landing', 120)) play('landing');
   },
 
   seeThrough() {
-    const c = live();
-    if (!c || !gap('seeThrough', 700)) return;
-    const g = c.createGain();
-    g.gain.value = SIREN_GAIN;
-    g.connect(master!);
-    playSiren(c, g, c.currentTime + 0.02);
+    if (gap('seeThrough', 700)) play('seeThrough', { at: 0.02 });
   },
 };
 
@@ -210,4 +233,7 @@ if (typeof window !== 'undefined') {
     window.addEventListener(type, start, { capture: true });
   }
   document.addEventListener('visibilitychange', syncRunning);
+  document.addEventListener('click', (e) => {
+    if (e.target instanceof Element && e.target.closest('button')) play('button');
+  });
 }

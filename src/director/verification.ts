@@ -89,6 +89,7 @@ async function verifyRules(tok: Token, res: CheckResult, rules: Rule[], onFail: 
     const tag = await showHolds(tok, rule);
     if (!tok.alive) return null;
     reveal(rule, res);
+    sfx.ruleHolds();
     if (tag) useGame.setState({ callouts: [tag] });
     if (i < order.length - 1) {
       await sleep(ms(HOLD));
