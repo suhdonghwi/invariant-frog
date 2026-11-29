@@ -279,7 +279,7 @@ export const en = {
     stillOnTag: 'still on your area',
 
     leadExit:
-      'A frog that reaches a striped tile stops there, still on your area. The outlined tiles are the stops on this area.\n\n**So does a frog that stops on the area always stop on a goal?** The third rule makes sure of that.',
+      'A frog that reaches a striped tile stops there. The outlined tiles are where frogs stop on this area.\n\n**So does a frog that stops on the area always stop on a goal?** The third rule makes sure of that.',
 
     askExit:
       '**Rule 3 · Exit:** every stop on your area must be a goal.\n\nChange your area so **every stop on it is a goal**, then press **Check**. The checker now tests all three rules.',
