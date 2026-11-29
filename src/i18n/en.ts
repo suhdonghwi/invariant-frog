@@ -221,7 +221,7 @@ export const en = {
     whatIf: (pitfall: string, question: string) => `Before we move on: what if we had tried \`${pitfall}\`? ${question}`,
 
     hello:
-      'Hi. This game is about **loop invariants**: the tool for proving that a loop works for every input.\n\nIn this tutorial you’re going to prove a small loop correct. First, the world it lives in.',
+      'Hi! Welcome to Invariant Frog. In this game you’ll learn what **loop invariants** are.\n\nFirst, let’s look around the world of the game.',
     letsGo: 'Let’s go',
     frog: 'Each frog stands for the program, run on one input. The tile it sits on is its **program state**, the current values of its variables.',
     program: 'Here is the **code** of the program we are running. The loop runs its body again and again while `i < n`.',
