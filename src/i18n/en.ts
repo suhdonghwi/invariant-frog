@@ -291,7 +291,7 @@ export const en = {
     passedExit: 'Correct! Every stop on your area is a goal: **Exit** holds.',
     questionExit: 'Would it pass all three rules?',
     afterDemoExit: (mine: string) =>
-      `\`i >= 0\` isn’t false: every real frog keeps \`i >= 0\`. But it leaves room for a frog to stop off a goal, so it is too weak to prove the postcondition.\n\nYour area ${mine} closes that gap: it is strong enough to prove it.`,
+      `\`i >= 0\` isn’t false: no real frog ever leaves the area \`i >= 0\`. But it is too weak to prove the postcondition we want.\n\nYour area ${mine} narrows down where frogs can be just enough, so it is strong enough to prove the postcondition.`,
     afterOwnExit: (weak: string, mine: string) =>
       `Your earlier area ${weak} was a true claim too, but it left room to stop off a goal, so it was too weak to prove the postcondition.\n\nYour area ${mine} closes that gap: it is strong enough to prove it.`,
     twoWays:
