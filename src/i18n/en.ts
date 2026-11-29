@@ -295,7 +295,7 @@ export const en = {
     afterOwnExit: (weak: string, mine: string) =>
       `Your earlier area ${weak} was a true claim too, but it left room to stop off a goal, so it was too weak to prove the postcondition.\n\nYour area ${mine} closes that gap: it is strong enough to prove it.`,
     twoWays:
-      'So two things can keep an area from proving the program:\n\n- If it fails **rule 1 or 2**, we can’t be sure frogs stay on it: an egg is off the area, or a hop from some tile on it lands off it.\n- If it fails **rule 3**, frogs may stay on it and still stop off a goal. The area is too **weak**.\n\nAn area proves the program only when it passes all three.',
+      'To sum up:\n\n- Failing **rule 1 or 2** means a frog could be off the area.\n- Failing **rule 3** means some frog on the area could stop off a goal.\n\nAn area proves the program only when it passes all three.',
 
     wrapUp: (mine: string) =>
       `Your area ${mine} passes all three rules:\n\n- **Initialization:** every egg is on it.\n- **Maintenance:** every hop lands on it.\n- **Exit:** every stop on it is a goal.\n\nSo every frog that stops, stops on a goal. You’ve proved our loop correct for infinitely many inputs! 🎉`,
