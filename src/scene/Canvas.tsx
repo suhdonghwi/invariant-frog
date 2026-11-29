@@ -57,6 +57,7 @@ export function Canvas({ children, ...config }: CanvasProps) {
       size,
       onCreated: (state) => {
         state.events.connect?.(wrapper.current ?? el);
+        el.addEventListener('webglcontextrestored', () => state.invalidate());
         config.onCreated?.(state);
       },
     }).catch(setError);

@@ -37,25 +37,39 @@ const roleOf = (path: string) => path.slice(path.lastIndexOf('/') + 1, -'.m4a'.l
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
+let wanted = false;
+const requested = new Set<string>();
 
 export function prepareSound() {
-  if (!ctx) {
-    const c = new AudioContext();
-    ctx = c;
-    const comp = c.createDynamicsCompressor();
-    comp.threshold.value = -12;
-    comp.ratio.value = 6;
-    master = c.createGain();
-    master.gain.value = useSound.getState().muted ? 0 : VOLUME;
-    master.connect(comp).connect(c.destination);
-    for (const [path, url] of Object.entries(URLS)) {
-      fetch(url)
-        .then((r) => r.arrayBuffer())
-        .then((b) => c.decodeAudioData(b))
-        .then((buf) => sounds.set(roleOf(path), [...(sounds.get(roleOf(path)) ?? []), buf]))
-        .catch(() => {});
-    }
+  wanted = true;
+  if (!ctx) open();
+}
+
+function open() {
+  const c = new AudioContext();
+  ctx = c;
+  const comp = c.createDynamicsCompressor();
+  comp.threshold.value = -12;
+  comp.ratio.value = 6;
+  master = c.createGain();
+  master.gain.value = useSound.getState().muted ? 0 : VOLUME;
+  master.connect(comp).connect(c.destination);
+  for (const [path, url] of Object.entries(URLS)) {
+    if (requested.has(path)) continue;
+    requested.add(path);
+    fetch(url)
+      .then((r) => r.arrayBuffer())
+      .then((b) => c.decodeAudioData(b))
+      .then((buf) => sounds.set(roleOf(path), [...(sounds.get(roleOf(path)) ?? []), buf]))
+      .catch(() => requested.delete(path));
   }
+}
+
+function close() {
+  void ctx?.close().catch(() => {});
+  ctx = null;
+  master = null;
+  holds = null;
 }
 
 let suspendTimer = 0;
@@ -63,9 +77,19 @@ function syncRunning() {
   if (!ctx) return;
   clearTimeout(suspendTimer);
   if (!useSound.getState().muted && !document.hidden) {
-    if (ctx.state !== 'running') void ctx.resume();
+    if (ctx.state !== 'running') ctx.resume().catch(() => {});
   } else {
-    suspendTimer = window.setTimeout(() => void ctx?.suspend(), 300);
+    suspendTimer = window.setTimeout(() => ctx?.suspend().catch(() => {}), 300);
+  }
+}
+
+// iOS doesn't always bring an AudioContext back from the background, so each return gets a new one
+function syncVisible() {
+  clearTimeout(suspendTimer);
+  if (document.hidden) close();
+  else if (wanted) {
+    if (!ctx) open();
+    syncRunning();
   }
 }
 
@@ -192,5 +216,5 @@ if (typeof window !== 'undefined') {
   for (const type of ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown']) {
     window.addEventListener(type, start, { capture: true });
   }
-  document.addEventListener('visibilitychange', syncRunning);
+  document.addEventListener('visibilitychange', syncVisible);
 }
