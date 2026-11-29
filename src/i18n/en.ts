@@ -224,7 +224,7 @@ export const en = {
       'Hi! Welcome to Invariant Frog. In this game you’ll learn what **loop invariants** are.\n\nFirst, let’s look around the world of the game.',
     letsGo: 'Let’s go',
     frog: 'Each frog stands for the program, run on one input. The tile it sits on is its **program state**, the current values of its variables.',
-    program: 'Here is the **code** of the program we are running. The loop runs its body again and again while `i < n`.',
+    program: 'Here is the **code** of the program we are running. The loop runs its body again and again while `i < n` is true.',
     pressStep: 'Press **Step** to run the loop body once.',
     pressRun: 'One hop is the loop body running once: `i` went from `0` to `1`.\n\n**Run** keeps the frog hopping until the loop stops. Press it.',
     stops: 'Now `i < n` is false (`4 < 4`), so the loop ends and the frog **stops**. The striped tiles are where the loop stops: each one is a **stop**.',
@@ -234,7 +234,7 @@ export const en = {
     goals:
       'The **postcondition**, `ensures i == n`, is the condition that must hold once the loop ends. The striped tiles where it holds are the **goals**, the amber pools.\n\nYour frog stopped on one, at `i = 4, n = 4`.',
     goalsTag: 'stopped on a goal',
-    bug: 'Not every stop is a goal. A frog that stopped here, at `i = 3, n = 1`, would leave the loop with `i ≠ n`: the program would be wrong.\n\nFor the program to be correct, **every frog must stop on a goal**.',
+    bug: 'Not every stop is a goal. A frog that stopped here, at `i = 3, n = 1`, would leave the loop with `i ≠ n`: the program would be wrong.\n\n**Every frog must stop on a goal** for the program to be correct.',
     bugTag: 'stops, but i ≠ n',
     testTen: 'Does every frog really stop on a goal? Let’s test it on ten eggs.',
     hatchTen: 'Hatch ten eggs',
