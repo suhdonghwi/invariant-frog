@@ -36,11 +36,14 @@ interface Step {
 
 export let learnerFormula = '';
 const witnessed = new Set<Rule>();
+const tried = new Set<string>();
+const sameFormula = (f: string) => f.replace(/\s+/g, '');
 let weakArea = '';
 
 export function resetProgress() {
   learnerFormula = '';
   witnessed.clear();
+  tried.clear();
   weakArea = '';
 }
 
@@ -79,6 +82,7 @@ async function passStage(gen: Token, rule: Rule, o: Omit<StageOptions, 'rules'>)
       witnessed.add(r);
       o.onFail?.(r);
     },
+    onCheck: (f) => tried.add(sameFormula(f)),
   });
   learnerFormula = useGame.getState().formulaText;
   if (!passed) return;
@@ -89,7 +93,7 @@ async function passStage(gen: Token, rule: Rule, o: Omit<StageOptions, 'rules'>)
 
 async function witness(gen: Token, rule: Rule, pitfall: string, o: { question: string; afterDemo?: string; afterOwn?: string; seeThrough?: string }) {
   if (useSolver.getState().status === 'failed') return;
-  if (!witnessed.has(rule)) {
+  if (!witnessed.has(rule) && !tried.has(sameFormula(pitfall))) {
     const mine = useGame.getState().formulaText;
     useGame.getState().setFormula(pitfall);
     const yes = await ask(gen, T().whatIf(pitfall, o.question));
@@ -369,7 +373,7 @@ export const STEPS: Step[] = [
       witness(gen, 'exit', 'i >= 0', {
         question: T().questionExit,
         afterDemo: T().afterDemoExit(mine()),
-        afterOwn: T().afterOwnExit(weakArea, mine()),
+        afterOwn: T().afterOwnExit(weakArea || '`i >= 0`', mine()),
         seeThrough: T().objectionDemo,
       }),
   },

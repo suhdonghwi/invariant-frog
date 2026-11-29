@@ -207,6 +207,7 @@ export interface StageOptions {
   seeThrough?: Partial<Record<Rule, string>>;
   region?: Game['region'];
   onFail?: (rule: Rule) => void;
+  onCheck?: (formula: string) => void;
 }
 
 export async function stage(gen: Token, o: StageOptions): Promise<boolean> {
@@ -222,6 +223,7 @@ export async function stage(gen: Token, o: StageOptions): Promise<boolean> {
     }
     await waitCheck(gen);
     if (useSolver.getState().status === 'failed') continue;
+    o.onCheck?.(useGame.getState().formulaText);
     useGame.setState({ region: null });
     setTutorial({ spotlight: null });
     const stageRule = o.rules[o.rules.length - 1];
