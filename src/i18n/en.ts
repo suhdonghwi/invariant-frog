@@ -105,7 +105,7 @@ export const en = {
   rulesCard: {
     title: 'The three rules',
     intro:
-      'With Initialization and Maintenance, every frog always stays on your area. Add Exit, and a frog can only stop on a goal.',
+      'With Initialization and Maintenance, every frog always stays on your area.\nAdd Exit, and a frog can only stop on a goal.',
     initialization: 'Every egg is on the area.',
     maintenance: 'Every hop lands on the area.',
     exit: 'Every stop on the area is a goal.',
