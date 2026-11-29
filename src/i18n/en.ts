@@ -246,7 +246,7 @@ export const en = {
     detour: 'We can be sure the program is correct without hatching infinitely many eggs. Let’s go to another scene for a moment.',
     exWorld: 'Here is another loop. Its frogs hatch from their eggs, hop straight to the right, and then stop.\n\nThis loop’s eggs never end either: they go on up and down forever.',
     exArea:
-      'These blue slabs are an **area**. An area is a claim: **“frogs never leave this area.”**',
+      'These blue slabs are an **area**. An area is a claim: **“while the loop runs, frogs never leave this area.”**',
     exBadTag: 'stops, but not on a goal',
     exWhy:
       'Why does that help? If a frog stopped on one of these red tiles, it would stop off a goal, and the program would be wrong.\n\nBut these tiles are off the area. If every frog is always on the area, as it claims, no frog can ever reach them.',
