@@ -22,7 +22,7 @@ const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'd
 type Role = 'hop' | 'land' | 'hatch' | 'slab' | 'seeThrough' | 'ruleHolds' | 'fail' | 'cleared' | 'goal' | 'error' | 'home';
 
 const GAIN_DB: Record<Role, number> = {
-  hop: 4.5,
+  hop: -2.5,
   land: -2.6,
   hatch: -4,
   slab: 3,
