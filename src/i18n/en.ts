@@ -244,7 +244,7 @@ export const en = {
     testedTag: 'tested: n = 0 to 9',
     endlessTag: 'more eggs, never ending',
     detour: 'We can be sure the program is correct without hatching infinitely many eggs. Let’s go to another scene for a moment.',
-    exWorld: 'Here is another loop. Its frogs hatch and hop straight to the right until they reach a stop.\n\nThis loop’s eggs never end either: they go on up and down forever.',
+    exWorld: 'Here is another loop. Its frogs hatch from their eggs, hop straight to the right, and then stop.\n\nThis loop’s eggs never end either: they go on up and down forever.',
     exArea:
       'These blue slabs are an **area**. An area is a claim: **“frogs never leave this area.”**',
     exBadTag: 'stops, but not on a goal',
