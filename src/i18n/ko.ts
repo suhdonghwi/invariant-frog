@@ -154,7 +154,7 @@ export const ko: Messages = {
     startsOutside: (state, area, note = '') => `**초기화 규칙이 깨집니다.** ${note}${area} 밖에 있는 알이 있습니다. 예를 들어 ${state}의 알이 그렇습니다.`,
     landsOutsideTag: (area) => `${area} 밖에 착지`,
     landsOutside: (from, to, area, note = '') =>
-      `**유지 규칙이 깨집니다.** ${note}${area}의 어떤 칸에서는 한 번 뛰면 ${area} 밖에 착지합니다. 예를 들어 ${area}은 ${from}에도 개구리가 있을 수 있다고 하는데, 거기서 한 번 뛰면 ${to}에 착지합니다.`,
+      `**유지 규칙이 깨집니다.** ${note}예를 들어 ${area}은 ${from}에도 개구리가 있을 수 있다고 하는데, 거기서 한 번 뛰면 ${to}에 착지합니다.`,
     offGoalTag: '멈췄지만 목표가 아님',
     holdsTag: {
       initialization: '모든 알이 영역 위에',

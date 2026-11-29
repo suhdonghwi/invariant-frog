@@ -154,7 +154,7 @@ export const en = {
     startsOutside: (state: string, area: string, note = '') => `**Initialization fails.** ${note}Some eggs are outside ${area}. For example, the egg at ${state}.`,
     landsOutsideTag: (area: string) => `lands outside ${area}`,
     landsOutside: (from: string, to: string, area: string, note = '') =>
-      `**Maintenance fails.** ${note}From some tiles of ${area}, a hop lands outside it. For example, ${area} says a frog could be at ${from}, and from there a hop lands on ${to}.`,
+      `**Maintenance fails.** ${note}For example, ${area} says a frog could be at ${from}, and from there a hop lands on ${to}.`,
     offGoalTag: 'stops, but not on a goal',
     holdsTag: {
       initialization: 'every egg is on the area',
