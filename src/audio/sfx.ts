@@ -22,13 +22,11 @@ const LANDING_GAIN = 0.05;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
-type Role = 'hop' | 'land' | 'rise' | 'sink' | 'slab' | 'fail' | 'cleared';
+type Role = 'hop' | 'land' | 'slab' | 'fail' | 'cleared';
 
 const GAIN: Record<Role, number> = {
   hop: 0.4,
   land: 0.55,
-  rise: 0.2,
-  sink: 0.15,
   slab: 0.3,
   fail: 0.4,
   cleared: 0.45,
@@ -169,7 +167,6 @@ export const sfx = {
   slabs(rising: readonly number[], sinking: readonly number[]) {
     if ((!rising.length && !sinking.length) || !gap('slabs', 120)) return;
     const up = rising.length > 0;
-    play(up ? 'rise' : 'sink');
     wave(up ? rising : sinking, up);
   },
 
