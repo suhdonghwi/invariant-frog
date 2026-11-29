@@ -249,7 +249,7 @@ export const en = {
       'These blue slabs are an **area**. An area is a claim: **“while the loop runs, frogs never leave this area.”**',
     exBadTag: 'stops, but not on a goal',
     exWhy:
-      'Why does that help? If a frog stopped on one of these red tiles, it would stop off a goal, and the program would be wrong.\n\nBut these tiles are off the area. If every frog is always on the area, as it claims, no frog can ever reach them.',
+      'Why does that help? If a frog stopped on one of these red tiles, it would stop off a goal, and the program would be wrong.\n\nBut these tiles are off the area. If every frog is always on the area, as it claims, no frog can ever reach a red tile.',
     exEndings: 'On the area, the loop can only stop in this one column, and every tile of it is a goal. So if the claim holds and frogs never leave the area, **a frog can only stop on a goal**.',
     exEndingTag: 'a stop on the area',
     exRules:
