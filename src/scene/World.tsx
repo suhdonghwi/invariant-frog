@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { prepareSound } from '../audio/sfx';
 import { useGame } from '../game/store';
-import { keepAlive, live, restless, touched, wake } from './awake';
+import { keepAlive, live, touched, wake } from './awake';
 import { cameraRig, FOV, MAX_DISTANCE } from './cameraRig';
 import { Canvas } from './Canvas';
 import { MAX_DPR } from './constants';
@@ -14,8 +14,8 @@ import { Framing } from './Framing';
 import { grab } from './grab';
 import { frogWorld } from './frogs/frogWorld';
 import { Resolution } from './Resolution';
-import { sceneNow, startScene } from './sceneTime';
-import { CAMERA_SMOOTH, DRAG_SMOOTH, LINGER } from '../motion';
+import { startScene } from './sceneTime';
+import { CAMERA_SMOOTH, DRAG_SMOOTH } from '../motion';
 
 function Lights() {
   return (
@@ -85,14 +85,7 @@ function Controls() {
 
 const INPUTS = ['pointermove', 'pointerdown', 'pointerup', 'wheel', 'keydown'] as const;
 
-const recent = (t: number, at: number | undefined) => at !== undefined && t - at < LINGER;
-
-function frogsLive(): boolean {
-  if (!frogWorld.frogs.length) return false;
-  if (restless()) return true;
-  const t = sceneNow();
-  return frogWorld.frogs.some((f) => f.hop || f.rise || f.leave || f.turn || recent(t, f.cheerT0) || recent(t, f.hatchT0) || recent(t, f.landT0));
-}
+const frogsLive = () => frogWorld.frogs.length > 0;
 
 function KeepAwake() {
   useFrame(({ invalidate }) => {
