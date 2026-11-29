@@ -253,7 +253,7 @@ export const en = {
     exEndings: 'On the area, the loop can only stop in this one column, and every tile of it is a goal. So if the claim holds and frogs never leave the area, **a frog can only stop on a goal**.',
     exEndingTag: 'a stop on the area',
     exRules:
-      'All it takes is three things:\n\n- **Initialization:** every egg is on the area.\n- **Maintenance:** every hop lands on the area.\n- **Exit:** every stop on the area is a goal.\n\nTogether, they prove that every frog that stops, stops on a goal.',
+      'So to show that the program works for every input, these three conditions are enough:\n\n- **Initialization:** every egg is on the area.\n- **Maintenance:** every hop lands on the area.\n- **Exit:** every stop on the area is a goal.',
     backToOurs: 'On to our loop',
 
     draw: 'This time, you draw the area. Type any condition on `i` and `n`: the tiles where it’s true rise as **slabs**.\n\nTry something like `i == 2`, `i % 2 == 0` or `i < n`.',

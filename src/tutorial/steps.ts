@@ -4,7 +4,7 @@ import { RULES, type Rule } from '../checker/types';
 import { stepFrogs } from '../director/controls';
 import { hatch, HATCHED_MS, placeFrog, sendFrogsHome, testEggs } from '../director/frogs';
 import { playProof, previewHop } from '../director/seeThrough';
-import { eggRegion, endingsRegion } from '../director/regions';
+import { eggRegion, endingsRegion, joinRegions } from '../director/regions';
 import { resetFrogs } from '../director/reset';
 import type { Token } from '../director/sequence';
 import { useGame, type Reveal } from '../game/store';
@@ -254,6 +254,7 @@ export const STEPS: Step[] = [
     run: (gen) =>
       beat(gen, T().exRules, {
         label: T().backToOurs,
+        region: joinRegions('eggs-endings', eggRegion('good'), endingsRegion('good')),
         callouts: [
           { x: 0, y: 2, text: holds().initialization, tone: 'good' },
           { x: 4, y: 3, text: holds().exit, tone: 'good' },
