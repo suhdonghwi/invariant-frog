@@ -7,7 +7,7 @@ import { cameraRig } from '../cameraRig';
 import { sceneNow } from '../sceneTime';
 import { goalEvents, landEvents } from '../tileEvents';
 import { Eggs } from './Eggs';
-import { field } from './field';
+import { field, waveDelay, type Moved } from './field';
 import { GoalColumns } from './GoalColumns';
 import { areaMask, MASK_REACH } from './mask';
 import { Slabs } from './Slabs';
@@ -25,6 +25,12 @@ interface AreaLayerProps {
 
 const HEARD_WITHIN = 12;
 
+function hear({ rising, sinking }: Moved, cx: number, cy: number) {
+  const reach = cameraRig.reachFrom(cx, cy, MASK_REACH);
+  const delays = (spots: Moved['rising']) => spots.map(([x, y]) => waveDelay(x, y, cx, cy, reach));
+  sfx.slabs(delays(rising), delays(sinking));
+}
+
 function useArea(level: CompiledLevel, inputs: Inputs, area: Formula | null, silent: boolean) {
   const gl = useThree((s) => s.gl);
   const showArea = useEffectEvent(() => {
@@ -33,8 +39,7 @@ function useArea(level: CompiledLevel, inputs: Inputs, area: Formula | null, sil
     areaMask.show(level, area?.expr ?? null, area);
     if (silent) return;
     const t = cameraRig.target();
-    const { rising, sinking } = field.movedNear({ cx: Math.round(t.x), cy: Math.round(-t.z), R: HEARD_WITHIN });
-    sfx.slabs(rising, sinking);
+    hear(field.movedNear({ cx: Math.round(t.x), cy: Math.round(-t.z), R: HEARD_WITHIN }), t.x, -t.z);
   });
   useEffect(() => showArea(), [level, area]);
   useEffect(
@@ -51,8 +56,7 @@ function useArea(level: CompiledLevel, inputs: Inputs, area: Formula | null, sil
     const was = shown.current;
     shown.current = { level, inputs };
     if (!silent && was.level === level && planeKey(was.inputs) !== planeKey(inputs)) {
-      const { rising, sinking } = field.planeMovedNear({ cx: Math.round(t.x), cy: Math.round(-t.z), R: HEARD_WITHIN }, was.inputs);
-      sfx.slabs(rising, sinking);
+      hear(field.planeMovedNear({ cx: Math.round(t.x), cy: Math.round(-t.z), R: HEARD_WITHIN }, was.inputs), t.x, -t.z);
     }
     goalEvents.sync(planeKey(inputs));
     landEvents.sync(planeKey(inputs));

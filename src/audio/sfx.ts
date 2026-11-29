@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { RISE } from '../motion';
 import { storage } from '../storage';
 import { playSiren } from './sirens';
 
@@ -21,19 +22,20 @@ const LANDING_GAIN = 0.05;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
-type Role = 'hop' | 'land' | 'rise' | 'sink' | 'fail' | 'cleared';
+type Role = 'hop' | 'land' | 'rise' | 'sink' | 'slab' | 'fail' | 'cleared';
 
 const GAIN: Record<Role, number> = {
   hop: 0.4,
   land: 0.55,
-  rise: 0.35,
-  sink: 0.25,
+  rise: 0.2,
+  sink: 0.15,
+  slab: 0.3,
   fail: 0.4,
   cleared: 0.45,
 };
 
-const sounds = new Map<string, AudioBuffer>();
-const roleOf = (path: string) => path.slice(path.lastIndexOf('/') + 1, -'.m4a'.length);
+const sounds = new Map<string, AudioBuffer[]>();
+const roleOf = (path: string) => path.slice(path.lastIndexOf('/') + 1, -'.m4a'.length).replace(/-\d+$/, '');
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
@@ -52,7 +54,7 @@ export function prepareSound() {
       fetch(url)
         .then((r) => r.arrayBuffer())
         .then((b) => c.decodeAudioData(b))
-        .then((buf) => sounds.set(roleOf(path), buf))
+        .then((buf) => sounds.set(roleOf(path), [...(sounds.get(roleOf(path)) ?? []), buf]))
         .catch(() => {});
     }
   }
@@ -80,8 +82,9 @@ function live(): AudioContext | null {
 
 function play(role: Role, { gain = 1, rate = 1, at = 0 }: { gain?: number; rate?: number; at?: number } = {}) {
   const c = live();
-  const buf = sounds.get(role);
-  if (!c || !buf) return;
+  const bufs = sounds.get(role);
+  if (!c || !bufs) return;
+  const buf = bufs[Math.floor(Math.random() * bufs.length)];
   const src = c.createBufferSource();
   src.buffer = buf;
   src.playbackRate.value = rate;
@@ -107,6 +110,7 @@ function blip(c: AudioContext, freq: number, at: number, gain: number, attack: n
 const wobble = (amount = 0.06) => 1 + (Math.random() * 2 - 1) * amount;
 const semitones = (semis: number) => 2 ** (semis / 12);
 const PENTA = [0, 2, 4, 7, 9];
+const ladder = (step: number) => PENTA[step % 5] + 12 * Math.floor(step / 5);
 
 const lastAt = new Map<string, number>();
 function gap(key: string, ms: number): boolean {
@@ -114,6 +118,31 @@ function gap(key: string, ms: number): boolean {
   if (now - (lastAt.get(key) ?? -Infinity) < ms) return false;
   lastAt.set(key, now);
   return true;
+}
+
+const GRAIN_STEP = 0.03;
+const GRAIN_TOP = 6;
+const GRAIN_CENTER = 4;
+const RISE_HIT = 0.4 * RISE;
+const SINK_HIT = 0.7 * RISE;
+
+function wave(delays: readonly number[], up: boolean) {
+  const rings = new Map<number, number>();
+  for (const d of delays) {
+    const ring = Math.round(d / GRAIN_STEP);
+    rings.set(ring, (rings.get(ring) ?? 0) + 1);
+  }
+  const spread = Math.min(1, GRAIN_TOP / Math.max(1, rings.size - 1));
+  [...rings]
+    .sort(([a], [b]) => a - b)
+    .forEach(([ring, count], i) => {
+      const step = ladder(Math.round(i * spread)) - GRAIN_CENTER;
+      play('slab', {
+        gain: Math.min(1, 0.5 + Math.sqrt(count) / 6),
+        rate: semitones(up ? step : -step) * wobble(0.02),
+        at: (up ? RISE_HIT : SINK_HIT) + ring * GRAIN_STEP,
+      });
+    });
 }
 
 const TOP_STEP = 7;
@@ -125,8 +154,7 @@ export const sfx = {
     const now = performance.now();
     hopStep = now - lastHop > 1300 ? 0 : Math.min(hopStep + 1, TOP_STEP);
     lastHop = now;
-    const semis = PENTA[hopStep % 5] + 12 * Math.floor(hopStep / 5);
-    play('hop', { gain: 1 + Math.min(Math.log2(count), 4) * 0.1, rate: semitones(semis) });
+    play('hop', { gain: 1 + Math.min(Math.log2(count), 4) * 0.1, rate: semitones(ladder(hopStep)) });
   },
 
   land() {
@@ -138,9 +166,11 @@ export const sfx = {
     play('hop', { gain: 0.6, rate: semitones(7), at: 0.2 });
   },
 
-  slabs(rose: number, sank: number) {
-    if ((!rose && !sank) || !gap('slabs', 120)) return;
-    play(rose ? 'rise' : 'sink');
+  slabs(rising: readonly number[], sinking: readonly number[]) {
+    if ((!rising.length && !sinking.length) || !gap('slabs', 120)) return;
+    const up = rising.length > 0;
+    play(up ? 'rise' : 'sink');
+    wave(up ? rising : sinking, up);
   },
 
   fail() {
@@ -155,7 +185,7 @@ export const sfx = {
     const c = live();
     if (!c) return;
     offsets.forEach((offset, step) => {
-      const freq = TICK_BASE * semitones(PENTA[step % 5] + 12 * Math.floor(step / 5));
+      const freq = TICK_BASE * semitones(ladder(step));
       blip(c, freq, c.currentTime + Math.max(0, offset), TICK_GAIN, 0.004, 0.07, 0.08);
     });
   },
