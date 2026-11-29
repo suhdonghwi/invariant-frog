@@ -1,5 +1,5 @@
 import { useFrame } from '@react-three/fiber';
-import { useEffect, useEffectEvent, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { useGame, type Region } from '../../game/store';
 import { useExitFade, useLingering } from '../../hooks/presence';
@@ -10,7 +10,6 @@ import { wake } from '../awake';
 import { SLAB_H } from '../constants';
 import { origin } from '../origin';
 import { sceneNow, TIME_UNIFORM } from '../sceneTime';
-import { sfx } from '../../audio/sfx';
 import { LINGER, SHORT } from '../../motion';
 import { FADE_UNIFORMS, GLSL_FADE } from '../shaders/fade';
 import { RING_ALPHA, RING_COLORS, ringGeometry, WASH_ALPHA, WASH_COLORS, washGeometry } from './markStyle';
@@ -80,15 +79,10 @@ function regionMaterial(alpha: number) {
   });
 }
 
-const POP = 0.11;
-
-function useDing(region: Region | null, t0: number) {
-  const play = useEffectEvent(() => {
-    if (!region) return;
-    wake(LINGER);
-    if (region.tick) sfx.ding(POP - (sceneNow() - t0));
-  });
-  useEffect(() => play(), [region]);
+function useWake(region: Region | null) {
+  useEffect(() => {
+    if (region) wake(LINGER);
+  }, [region]);
 }
 
 const colors = (tones: Record<string, string>) => Object.fromEntries(Object.entries(tones).map(([k, v]) => [k, new THREE.Color(v)]));
@@ -111,7 +105,7 @@ export function OutlineRegion() {
     const tiles = region.tiles(win);
     return { tiles };
   }, [region, win]);
-  useDing(region, t0);
+  useWake(region);
   const geoms = useMemo(() => {
     if (!plan) return null;
     const { tiles } = plan;

@@ -5,7 +5,6 @@ import { tilesNear, type TileWindow } from '../levels/tiles';
 import { t as messages } from '../i18n/i18n';
 import { BEAT, HOLD, ms, TICK } from '../motion';
 import { cameraRig, type Shot } from '../scene/cameraRig';
-import { APPEAR } from '../scene/labels/Region';
 import { frogWorld } from '../scene/frogs/frogWorld';
 import { sleep } from '../scene/sceneTime';
 import { runChecker } from './checkRun';
@@ -159,9 +158,6 @@ async function showHolds(tok: Token, rule: Rule): Promise<Callout | null> {
     return f && tok.alive ? { x: f.x, y: f.y, frog: f.id, text, tone: 'good' } : null;
   }
   const id = `check-${rule}-${++shown}`;
-  useGame.setState({ region: { ...region, id, tick: true } });
-  await sleep(ms(TICK));
-  if (!tok.alive) return null;
-  await sleep(ms(APPEAR + BEAT - TICK));
-  return spot && tok.alive ? { ...spot, text, tone: 'good' } : null;
+  useGame.setState({ region: { ...region, id } });
+  return spot ? { ...spot, text, tone: 'good' } : null;
 }

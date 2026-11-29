@@ -14,8 +14,6 @@ export function setMuted(muted: boolean) {
 }
 
 const VOLUME = 0.6;
-const DING_GAIN = 0.25;
-const DING_FREQ = 1000;
 
 const URLS = import.meta.glob('../assets/sfx/*.m4a', { query: '?url', import: 'default', eager: true }) as Record<string, string>;
 
@@ -28,7 +26,7 @@ const GAIN_DB: Record<Role, number> = {
   slab: 3,
   seeThrough: -16,
   ruleHolds: -19,
-  fail: -4,
+  fail: -8,
   cleared: -6.5,
   error: -10,
   home: 0.5,
@@ -93,19 +91,6 @@ function play(role: Role, { gain = 1, rate = 1, at = 0 }: { gain?: number; rate?
   src.connect(g).connect(master!);
   src.start(c.currentTime + at);
   return src;
-}
-
-function blip(c: AudioContext, freq: number, at: number, gain: number, attack: number, decay: number, length: number) {
-  const osc = c.createOscillator();
-  osc.type = 'sine';
-  osc.frequency.value = freq;
-  const g = c.createGain();
-  g.gain.setValueAtTime(0, at);
-  g.gain.linearRampToValueAtTime(gain, at + attack);
-  g.gain.exponentialRampToValueAtTime(0.0001, at + decay);
-  osc.connect(g).connect(master!);
-  osc.start(at);
-  osc.stop(at + length);
 }
 
 const wobble = (amount = 0.06) => 1 + (Math.random() * 2 - 1) * amount;
@@ -196,11 +181,6 @@ export const sfx = {
 
   home() {
     if (gap('home', 120)) play('home');
-  },
-
-  ding(at: number) {
-    const c = live();
-    if (c) blip(c, DING_FREQ, c.currentTime + Math.max(0, at), DING_GAIN, 0.004, 0.07, 0.08);
   },
 
   seeThrough() {
