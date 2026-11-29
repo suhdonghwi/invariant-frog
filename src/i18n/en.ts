@@ -243,7 +243,7 @@ export const en = {
       'But that was only ten inputs. `n` can be any number, so the eggs never end: however many you test, infinitely many are left.\n\n**So how can we be sure the program works for any input?**',
     testedTag: 'tested: n = 0 to 9',
     endlessTag: 'more eggs, never ending',
-    detour: 'There is a way to be sure about every egg without hatching infinitely many of them. Let’s leave our loop for a moment.',
+    detour: 'We can be sure the program is correct without hatching infinitely many eggs. Let’s go to another scene for a moment.',
     exWorld: 'Here is another loop. Its frogs hatch and hop straight to the right until they reach a stop.\n\nThis loop’s eggs never end either: they go on up and down forever.',
     exArea:
       'These blue slabs are an **area**. An area is a claim: **“frogs never leave this area.”**',
