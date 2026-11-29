@@ -285,9 +285,9 @@ export const en = {
       '**Rule 3 · Exit:** every stop on your area must be a goal.\n\nChange your area so **every stop on it is a goal**, then press **Check**. The checker now tests all three rules.',
     nudgeExit: 'A real frog’s `i` never passes `n`. Does your area say so?',
     objection:
-      '“But `i` can never pass `n`!” True: no real frog gets here. But your area claims “a frog could be here too”. The area is too large.',
+      '“But `i` can never pass `n`!” True: no real frog gets here. Still, your area claims “a frog could be here too”. The area is too large.',
     objectionDemo:
-      '“But `i` can never pass `n`!” True: no real frog gets here.\n\nBut the area `i >= 0` claims “a frog could be on any tile where `i >= 0`”. Checking that claim covers tiles where `i` is greater than `n` too.',
+      '“But `i` can never pass `n`!” True: no real frog gets here.\n\nStill, the area `i >= 0` claims “a frog could be on any tile where `i >= 0`”. Checking that claim covers tiles where `i` is greater than `n` too.',
     passedExit: 'Correct! Every stop on your area is a goal: **Exit** holds.',
     questionExit: 'Would it pass all three rules?',
     afterDemoExit: (mine: string) =>
