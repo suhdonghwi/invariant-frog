@@ -25,7 +25,7 @@ const GAIN_DB: Record<Role, number> = {
   hatch: -4,
   slab: 3,
   seeThrough: -16,
-  ruleHolds: -19,
+  ruleHolds: -12,
   fail: -8,
   cleared: -6.5,
   error: -10,
