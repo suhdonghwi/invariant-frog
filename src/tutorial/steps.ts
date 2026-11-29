@@ -323,12 +323,12 @@ export const STEPS: Step[] = [
       }),
   },
   {
-    scene: { reveal: AWAKE_MAINTENANCE, formula: 'learner', focus: [[0, 3], [3, 3]], labels: [[0, 3], [3, 3]] },
+    scene: { reveal: AWAKE_MAINTENANCE, formula: 'learner', focus: [[0, 4], [4, 4]], labels: [[0, 4], [4, 4]] },
     run: async (gen) => {
       await beat(gen, T().together, {
         prepare: async () => {
           resetFrogs();
-          const f = hatch(st(0, 3));
+          const f = hatch(st(0, 4));
           await sleep(HATCHED_MS);
           gen.guard();
           useGame.setState({ callouts: [{ x: f.x, y: f.y, frog: f.id, text: T().stillOnTag, tone: 'good' }] });
