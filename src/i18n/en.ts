@@ -272,7 +272,7 @@ export const en = {
       'The checker put a see-through frog there. It doesn’t matter whether a real frog ever gets there: your area claims one could.',
     passedMaintenance:
       'Correct! Every hop lands on your area: **Maintenance** holds.',
-    questionMaintenance: 'Does every hop from the area land on the area?',
+    questionMaintenance: 'Would it still pass the Maintenance rule?',
 
     together:
       'With rules 1 and 2 together, a frog never leaves your area: every frog starts on it, and no number of hops takes it off.\n\nThat’s why it’s called an **invariant**: with every hop the state changes, but “it is on the area” stays true.',
