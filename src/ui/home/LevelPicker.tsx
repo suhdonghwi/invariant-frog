@@ -16,12 +16,12 @@ export function LevelPicker({ open }: { open: boolean }) {
   const close = () => useGame.setState({ menuView: 'home' });
   return (
     <Overlay open={open} onClose={close} label={tr.home.levels} card="flex max-w-110 flex-col border border-line bg-card backdrop-blur-lg">
-      <div className="flex items-center px-4 pt-3.5 pb-1.5">
-        <button className={button('quiet')} onClick={close}>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-4 pt-3.5 pb-1.5">
+        <button className={`${button('quiet')} justify-self-start`} onClick={close}>
           <ArrowLeft size={16} strokeWidth={2.4} /> {tr.home.back}
         </button>
-        <h2 className="flex-1 text-center font-display text-2xl font-semibold">{tr.home.levels}</h2>
-        <span className="w-20 pr-2 text-right font-mono text-sm text-muted" title={tr.home.clearedCount(done, levels.length)}>
+        <h2 className="font-display text-lg font-semibold">{tr.home.levels}</h2>
+        <span className="justify-self-end pr-1 font-mono text-sm text-muted" title={tr.home.clearedCount(done, levels.length)}>
           {done}/{levels.length}
         </span>
       </div>
