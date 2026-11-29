@@ -154,7 +154,7 @@ export const en = {
     startsOutside: (state: string, area: string, note = '') => `**Initialization fails.** ${note}Some eggs are outside ${area}. For example, the egg at ${state}.`,
     landsOutsideTag: (area: string) => `lands outside ${area}`,
     landsOutside: (from: string, to: string, area: string, note = '') =>
-      `**Maintenance fails.** ${note}From some tiles of ${area}, a hop lands outside it. For example, ${area} says a frog could be at ${from}, and from there a hop lands on ${to}.`,
+      `**Maintenance fails.** ${note}For example, ${area} says a frog could be at ${from}, and from there a hop lands on ${to}.`,
     offGoalTag: 'stops, but not on a goal',
     holdsTag: {
       initialization: 'every egg is on the area',
@@ -221,45 +221,46 @@ export const en = {
     whatIf: (pitfall: string, question: string) => `Before we move on: what if we had tried \`${pitfall}\`? ${question}`,
 
     hello:
-      'Hi. This game is about **loop invariants**: the tool for proving that a loop works for every input.\n\nIn this tutorial you’re going to prove a small loop correct. First, the world it lives in.',
+      'Hi! Welcome to Invariant Frog. In this game you’ll learn what **loop invariants** are.\n\nFirst, let’s look around the world of the game.',
     letsGo: 'Let’s go',
     frog: 'Each frog stands for the program, run on one input. The tile it sits on is its **program state**, the current values of its variables.',
-    program: 'Here is the **code** of the program we are running. The loop runs its body again and again while `i < n`.',
+    program: 'Here is the **code** of the program we are running. The loop runs its body again and again while `i < n` is true.',
     pressStep: 'Press **Step** to run the loop body once.',
     pressRun: 'One hop is the loop body running once: `i` went from `0` to `1`.\n\n**Run** keeps the frog hopping until the loop stops. Press it.',
-    stops: 'Now `i < n` is false (`3 < 3`), so the loop ends and the frog **stops**. The striped tiles are where the loop stops: each one is a **stop**.',
-    stopsTag: 'stops: 3 < 3 is false',
+    stops: 'Now `i < n` is false (`4 < 4`), so the loop ends and the frog **stops**. The striped tiles are where the loop stops: each one is a **stop**.',
+    stopsTag: 'stops: 4 < 4 is false',
     eggs: 'Where can a frog start? The **precondition** is what we assume about the input. Here, the precondition `requires n >= 0` lets `n` be any number from `0` up.\n\nEach **egg** is one place a frog can start.',
     eggsTag: 'starts at i = 0, n = 2',
     goals:
-      'The **postcondition**, `ensures i == n`, is the condition that must hold once the loop ends. The striped tiles where it holds are the **goals**, the amber pools.\n\nYour frog stopped on one, at `i = 3, n = 3`.',
+      'The **postcondition**, `ensures i == n`, is the condition that must hold once the loop ends. The striped tiles where it holds are the **goals**, the amber pools.\n\nYour frog stopped on one, at `i = 4, n = 4`.',
     goalsTag: 'stopped on a goal',
-    bug: 'Not every stop is a goal. A frog that stopped here, at `i = 3, n = 1`, would leave the loop with `i ≠ n`: the program would be wrong.\n\nFor the program to be correct, **every frog must stop on a goal**.',
+    bug: 'Not every stop is a goal. A frog that stopped here, at `i = 3, n = 1`, would leave the loop with `i ≠ n`: the program would be wrong.\n\n**Every frog must stop on a goal** for the program to be correct.',
     bugTag: 'stops, but i ≠ n',
     testTen: 'Does every frog really stop on a goal? Let’s test it on ten eggs.',
     hatchTen: 'Hatch ten eggs',
     allTen: 'All ten frogs stopped on a goal, which means the program works for `n` = 0 to 9.',
     endless:
-      'But that was only ten inputs. `n` can be any number, so the eggs never end: however many you test, infinitely many are left.\n\n**So how can we be sure the program works for every egg?**',
+      'But that was only ten inputs. `n` can be any number, so the eggs never end: however many you test, infinitely many are left.\n\n**So how can we be sure the program works for any input?**',
     testedTag: 'tested: n = 0 to 9',
     endlessTag: 'more eggs, never ending',
-    detour: 'There is a way to be sure about every egg without hatching infinitely many of them. Let’s leave our loop for a moment.',
-    exWorld: 'Here is another loop. Its frogs hatch and hop straight to the right until they reach a stop.\n\nThis loop’s eggs never end either: they go on up and down forever.',
+    detour: 'We can be sure the program is correct without hatching infinitely many eggs. Let’s go to another scene for a moment.',
+    exWorld: 'Here is another loop. Its frogs hatch from their eggs, hop straight to the right, and then stop.\n\nThis loop’s eggs never end either: they go on up and down forever.',
     exArea:
-      'These blue slabs are an **area**. An area is a claim: **“frogs never leave this area.”**',
+      'These blue slabs are an **area**. An area is a claim: **“while the loop runs, frogs never leave this area.”**',
     exBadTag: 'stops, but not on a goal',
     exWhy:
-      'Why does that help? If a frog stopped on one of these red tiles, it would stop off a goal, and the program would be wrong.\n\nBut these tiles are off the area. If every frog is always on the area, as it claims, no frog can ever reach them.',
+      'Why does that help? If a frog stopped on one of these red tiles, it would stop off a goal, and the program would be wrong.\n\nBut these tiles are off the area. If every frog is always on the area, as it claims, no frog can ever reach a red tile.',
     exEndings: 'On the area, the loop can only stop in this one column, and every tile of it is a goal. So if the claim holds and frogs never leave the area, **a frog can only stop on a goal**.',
     exEndingTag: 'a stop on the area',
     exRules:
-      'All it takes is three things:\n\n- **Initialization:** every egg is on the area.\n- **Maintenance:** every hop lands on the area.\n- **Exit:** every stop on the area is a goal.\n\nTogether, they prove that every frog that stops, stops on a goal.',
+      'So to show that the program works for every input, these three conditions are enough:\n\n- **Initialization:** every egg is on the area.\n- **Maintenance:** every hop lands on the area.\n- **Exit:** every stop on the area is a goal.',
     backToOurs: 'On to our loop',
 
     draw: 'This time, you draw the area. Type any condition on `i` and `n`: the tiles where it’s true rise as **slabs**.\n\nTry something like `i == 2`, `i % 2 == 0` or `i < n`.',
     askInitialization: '**Rule 1 · Initialization:** every egg must be on your area.\n\nChange your area so **every egg is on it**, then press **Check**.',
     nudgeInitialization: 'Every egg has the same `i`. What is it?',
-    passedInitialization: 'Correct! Every egg is on your area: **Initialization** holds.',
+    passedInitialization:
+      'Correct! Every egg is on your area: **Initialization** holds.\n\nThe checker doesn’t need to run the program. It reasons about your formula, like solving an equation, to check that the rule holds on every tile of your area.',
     questionInitialization: 'Is every egg on it?',
     afterDemoInitialization: (mine: string) => `\`i == n\` only covers the egg at \`n = 0\`, while yours, ${mine}, covers every egg.`,
     afterOwnInitialization: (mine: string) => `Your first try left some eggs off the area, but ${mine} covers every egg.`,
@@ -270,31 +271,31 @@ export const en = {
     seeThroughMaintenance:
       'The checker put a see-through frog there. It doesn’t matter whether a real frog ever gets there: your area claims one could.',
     passedMaintenance:
-      'Correct! Every hop lands on your area: **Maintenance** holds.\n\nThe see-through frogs are just a few examples the checker put on your area. It never runs real frogs and doesn’t try tiles one by one: it reasons about your formula, like solving an equation, so it covers every tile of your area at once.',
-    questionMaintenance: 'Does every hop from the area land on the area?',
+      'Correct! Every hop lands on your area: **Maintenance** holds.',
+    questionMaintenance: 'Would it still pass the Maintenance rule?',
 
     together:
       'With rules 1 and 2 together, a frog never leaves your area: every frog starts on it, and no number of hops takes it off.\n\nThat’s why it’s called an **invariant**: with every hop the state changes, but “it is on the area” stays true.',
     stillOnTag: 'still on your area',
 
     leadExit:
-      'A frog that reaches a striped tile stops there, still on your area. The outlined tiles are the stops on this area.\n\n**So does a frog that stops on the area always stop on a goal?** The third rule makes sure of that.',
+      'A frog that reaches a striped tile stops there. The outlined tiles are where frogs stop on this area.\n\n**So does a frog that stops on the area always stop on a goal?** The third rule makes sure of that.',
 
     askExit:
       '**Rule 3 · Exit:** every stop on your area must be a goal.\n\nChange your area so **every stop on it is a goal**, then press **Check**. The checker now tests all three rules.',
     nudgeExit: 'A real frog’s `i` never passes `n`. Does your area say so?',
     objection:
-      '“But `i` can never pass `n`!” True: no real frog gets here. But your area claims “a frog could be here too”. The area is too large.',
+      '“But `i` can never pass `n`!” True: no real frog gets here. Still, your area claims “a frog could be here too”. The area is too large.',
     objectionDemo:
-      '“But `i` can never pass `n`!” True: no real frog gets here.\n\nBut the area `i >= 0` claims “a frog could be on any tile where `i >= 0`”. Checking that claim covers tiles where `i` is greater than `n` too.',
+      '“But `i` can never pass `n`!” True: no real frog gets here.\n\nStill, the area `i >= 0` claims “a frog could be on any tile where `i >= 0`”. Checking that claim covers tiles where `i` is greater than `n` too.',
     passedExit: 'Correct! Every stop on your area is a goal: **Exit** holds.',
     questionExit: 'Would it pass all three rules?',
     afterDemoExit: (mine: string) =>
-      `\`i >= 0\` isn’t false: every real frog keeps \`i >= 0\`. But it leaves room for a frog to stop off a goal, so it is too weak to prove the postcondition.\n\nYour area ${mine} closes that gap: it is strong enough to prove it.`,
+      `\`i >= 0\` isn’t false: no real frog ever leaves the area \`i >= 0\`. But it is too weak to prove the postcondition we want.\n\nYour area ${mine} narrows down where frogs can be just enough, so it is strong enough to prove the postcondition.`,
     afterOwnExit: (weak: string, mine: string) =>
       `Your earlier area ${weak} was a true claim too, but it left room to stop off a goal, so it was too weak to prove the postcondition.\n\nYour area ${mine} closes that gap: it is strong enough to prove it.`,
     twoWays:
-      'So two things can keep an area from proving the program:\n\n- If it fails **rule 1 or 2**, we can’t be sure frogs stay on it: an egg is off the area, or a hop from some tile on it lands off it.\n- If it fails **rule 3**, frogs may stay on it and still stop off a goal. The area is too **weak**.\n\nAn area proves the program only when it passes all three.',
+      'To sum up:\n\n- Failing **rule 1 or 2** means a frog could be off the area.\n- Failing **rule 3** means some frog on the area could stop off a goal.\n\nAn area proves the program only when it passes all three.',
 
     wrapUp: (mine: string) =>
       `Your area ${mine} passes all three rules:\n\n- **Initialization:** every egg is on it.\n- **Maintenance:** every hop lands on it.\n- **Exit:** every stop on it is a goal.\n\nSo every frog that stops, stops on a goal. You’ve proved our loop correct for infinitely many inputs! 🎉`,

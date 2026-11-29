@@ -4,7 +4,7 @@ import { RULES, type Rule } from '../checker/types';
 import { stepFrogs } from '../director/controls';
 import { hatch, HATCHED_MS, placeFrog, sendFrogsHome, testEggs } from '../director/frogs';
 import { playProof, previewHop } from '../director/seeThrough';
-import { eggRegion, endingsRegion } from '../director/regions';
+import { eggRegion, endingsRegion, joinRegions } from '../director/regions';
 import { resetFrogs } from '../director/reset';
 import type { Token } from '../director/sequence';
 import { useGame, type Reveal } from '../game/store';
@@ -36,11 +36,14 @@ interface Step {
 
 export let learnerFormula = '';
 const witnessed = new Set<Rule>();
+const tried = new Set<string>();
+const sameFormula = (f: string) => f.replace(/\s+/g, '');
 let weakArea = '';
 
 export function resetProgress() {
   learnerFormula = '';
   witnessed.clear();
+  tried.clear();
   weakArea = '';
 }
 
@@ -79,6 +82,7 @@ async function passStage(gen: Token, rule: Rule, o: Omit<StageOptions, 'rules'>)
       witnessed.add(r);
       o.onFail?.(r);
     },
+    onCheck: (f) => tried.add(sameFormula(f)),
   });
   learnerFormula = useGame.getState().formulaText;
   if (!passed) return;
@@ -89,7 +93,7 @@ async function passStage(gen: Token, rule: Rule, o: Omit<StageOptions, 'rules'>)
 
 async function witness(gen: Token, rule: Rule, pitfall: string, o: { question: string; afterDemo?: string; afterOwn?: string; seeThrough?: string }) {
   if (useSolver.getState().status === 'failed') return;
-  if (!witnessed.has(rule)) {
+  if (!witnessed.has(rule) && !tried.has(sameFormula(pitfall))) {
     const mine = useGame.getState().formulaText;
     useGame.getState().setFormula(pitfall);
     const yes = await ask(gen, T().whatIf(pitfall, o.question));
@@ -108,19 +112,19 @@ export const STEPS: Step[] = [
     run: (gen) => beat(gen, useSolver.getState().status === 'failed' ? `${T().hello}\n\n${t().home.checkerUnavailable}` : T().hello, { label: T().letsGo, settle: 0 }),
   },
   {
-    scene: { reveal: {}, labels: [[0, 3]] },
+    scene: { reveal: {}, labels: [[0, 4]] },
     run: (gen) =>
       beat(gen, T().frog, {
         prepare: async () => {
           useGame.getState().setReveal(SHOW_AXES);
           useGame.setState({ frogTags: true });
-          hatch(st(0, 3));
+          hatch(st(0, 4));
           await sleep(HATCHED_MS);
         },
       }),
   },
   {
-    scene: { reveal: SHOW_AXES, frogs: [[0, 3]], tags: true, labels: [[0, 3]] },
+    scene: { reveal: SHOW_AXES, frogs: [[0, 4]], tags: true, labels: [[0, 4]] },
     run: (gen) =>
       beat(gen, T().program, {
         spot: 'code',
@@ -128,7 +132,7 @@ export const STEPS: Step[] = [
       }),
   },
   {
-    scene: { reveal: SHOW_CODE, frogs: [[0, 3]], tags: true, labels: [[0, 3], [3, 3]] },
+    scene: { reveal: SHOW_CODE, frogs: [[0, 4]], tags: true, labels: [[0, 4], [4, 4]] },
     run: async (gen) => {
       useGame.getState().setReveal(SHOW_STEP);
       allow({ step: true });
@@ -142,16 +146,16 @@ export const STEPS: Step[] = [
     },
   },
   {
-    scene: { reveal: SHOW_RUN, frogs: [[3, 3]], tags: true, labels: [[3, 3]] },
+    scene: { reveal: SHOW_RUN, frogs: [[4, 4]], tags: true, labels: [[4, 4]] },
     run: (gen) =>
       beat(gen, T().stops, {
         prepare: () => useGame.getState().setReveal(SHOW_STOPS),
         settle: ms(HOLD),
-        callouts: [{ x: 3, y: 3, text: T().stopsTag, tone: 'info' }],
+        callouts: [{ x: 4, y: 4, text: T().stopsTag, tone: 'info' }],
       }),
   },
   {
-    scene: { reveal: SHOW_STOPS, frogs: [[3, 3]], tags: true, focus: [[0, 0], [0, 4], [3, 3]] },
+    scene: { reveal: SHOW_STOPS, frogs: [[4, 4]], tags: true, focus: [[0, 0], [0, 4], [4, 4]] },
     run: (gen) =>
       beat(gen, T().eggs, {
         lines: [2, 4],
@@ -165,20 +169,20 @@ export const STEPS: Step[] = [
       }),
   },
   {
-    scene: { reveal: SHOW_EGGS, frogs: [[3, 3]], focus: BOARD },
+    scene: { reveal: SHOW_EGGS, frogs: [[4, 4]], focus: BOARD },
     run: (gen) =>
       beat(gen, T().goals, {
         lines: [9],
-        callouts: [{ x: 3, y: 3, text: T().goalsTag, tone: 'good' }],
+        callouts: [{ x: 4, y: 4, text: T().goalsTag, tone: 'good' }],
         prepare: () => {
-          if (!frogWorld.frogs.some((f) => f.kind === 'real')) placeFrog(st(3, 3));
+          if (!frogWorld.frogs.some((f) => f.kind === 'real')) placeFrog(st(4, 4));
           useGame.getState().setReveal(WORLD);
         },
         settle: ms(HOLD),
       }),
   },
   {
-    scene: { reveal: WORLD, frogs: [[3, 3]], focus: [...BOARD, [3, 1]] },
+    scene: { reveal: WORLD, frogs: [[4, 4]], focus: [...BOARD, [3, 1]] },
     run: async (gen) => {
       await beat(gen, T().bug, {
         prepare: () => useGame.setState({ failMark: { x: 3, y: 1, label: T().bugTag, t0: sceneNow() } }),
@@ -254,6 +258,7 @@ export const STEPS: Step[] = [
     run: (gen) =>
       beat(gen, T().exRules, {
         label: T().backToOurs,
+        region: joinRegions('eggs-endings', eggRegion('good'), endingsRegion('good')),
         callouts: [
           { x: 0, y: 2, text: holds().initialization, tone: 'good' },
           { x: 4, y: 3, text: holds().exit, tone: 'good' },
@@ -323,12 +328,12 @@ export const STEPS: Step[] = [
       }),
   },
   {
-    scene: { reveal: AWAKE_MAINTENANCE, formula: 'learner', focus: [[0, 3], [3, 3]], labels: [[0, 3], [3, 3]] },
+    scene: { reveal: AWAKE_MAINTENANCE, formula: 'learner', focus: [[0, 4], [4, 4]], labels: [[0, 4], [4, 4]] },
     run: async (gen) => {
       await beat(gen, T().together, {
         prepare: async () => {
           resetFrogs();
-          const f = hatch(st(0, 3));
+          const f = hatch(st(0, 4));
           await sleep(HATCHED_MS);
           gen.guard();
           useGame.setState({ callouts: [{ x: f.x, y: f.y, frog: f.id, text: T().stillOnTag, tone: 'good' }] });
@@ -368,7 +373,7 @@ export const STEPS: Step[] = [
       witness(gen, 'exit', 'i >= 0', {
         question: T().questionExit,
         afterDemo: T().afterDemoExit(mine()),
-        afterOwn: T().afterOwnExit(weakArea, mine()),
+        afterOwn: T().afterOwnExit(weakArea || '`i >= 0`', mine()),
         seeThrough: T().objectionDemo,
       }),
   },

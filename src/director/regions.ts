@@ -14,3 +14,7 @@ export function endingsRegion(tone: RegionTile['tone']): Region {
     tiles: (win) => tilesNear(L, inputs, win, (s, x, y) => (L.fast.planeReq(s) === true && L.fast.guard(s) !== true && valid?.fast(s) === true ? { x, y, tone } : undefined)),
   };
 }
+
+export function joinRegions(id: string, ...parts: Region[]): Region {
+  return { id, tiles: (win) => parts.flatMap((p) => p.tiles(win)) };
+}
