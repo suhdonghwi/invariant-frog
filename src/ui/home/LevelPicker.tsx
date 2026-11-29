@@ -1,11 +1,12 @@
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, Check, RotateCcw } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { openLevel } from '../../game/actions';
-import { useProgress } from '../../game/progress';
+import { resetCleared, useProgress } from '../../game/progress';
 import { useGame } from '../../game/store';
 import { useT } from '../../i18n/i18n';
 import { GROUPS, levelNumber, levels } from '../../levels/catalog';
 import { groupName, localizeLevel } from '../../levels/localize';
-import { button } from '../classes';
+import { BUTTON, button } from '../classes';
 import { Overlay } from '../Dialog';
 
 export function LevelPicker({ open }: { open: boolean }) {
@@ -15,16 +16,16 @@ export function LevelPicker({ open }: { open: boolean }) {
   const close = () => useGame.setState({ menuView: 'home' });
   return (
     <Overlay open={open} onClose={close} label={tr.home.levels} card="flex max-w-110 flex-col border border-line bg-card backdrop-blur-lg">
-      <div className="flex items-center px-4 pt-3.5 pb-1.5">
-        <button className={button('quiet')} onClick={close}>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center px-4 pt-3.5 pb-1.5">
+        <button className={`${button('quiet')} justify-self-start`} onClick={close}>
           <ArrowLeft size={16} strokeWidth={2.4} /> {tr.home.back}
         </button>
-        <h2 className="flex-1 text-center font-display text-2xl font-semibold">{tr.home.levels}</h2>
-        <span className="w-20 pr-2 text-right font-mono text-sm text-muted" title={tr.home.clearedCount(done, levels.length)}>
+        <h2 className="font-display text-lg font-semibold">{tr.home.levels}</h2>
+        <span className="justify-self-end pr-1 font-mono text-sm text-muted" title={tr.home.clearedCount(done, levels.length)}>
           {done}/{levels.length}
         </span>
       </div>
-      <div className="overflow-y-auto px-4 pt-1 pb-5">
+      <div className="overflow-y-auto px-4 pt-1 pb-4">
         {GROUPS.map((g) => (
           <section key={g.name}>
             <h3 className="mt-4 mb-2 flex items-baseline justify-between px-1 font-display text-md font-semibold">
@@ -57,7 +58,37 @@ export function LevelPicker({ open }: { open: boolean }) {
             </div>
           </section>
         ))}
+        <div className="mt-4 flex justify-center">
+          <ResetProgress any={done > 0} />
+        </div>
       </div>
     </Overlay>
+  );
+}
+
+const CONFIRM_MS = 3000;
+
+function ResetProgress({ any }: { any: boolean }) {
+  const tr = useT();
+  const [confirming, setConfirming] = useState(false);
+  useEffect(() => {
+    if (!confirming) return;
+    const t = setTimeout(() => setConfirming(false), CONFIRM_MS);
+    return () => clearTimeout(t);
+  }, [confirming]);
+  return (
+    <button
+      className={`${BUTTON} border border-transparent px-3.5 py-1.5 text-sm font-medium ${confirming ? 'bg-fail text-white' : 'text-muted enabled:hover:bg-shade/6 enabled:hover:text-ink'}`}
+      disabled={!any}
+      title={tr.home.resetTitle}
+      onClick={() => {
+        if (!confirming) return setConfirming(true);
+        resetCleared();
+        setConfirming(false);
+      }}
+    >
+      <RotateCcw size={14} strokeWidth={2.4} aria-hidden />
+      {confirming ? tr.home.resetConfirm : tr.home.reset}
+    </button>
   );
 }

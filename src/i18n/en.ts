@@ -18,6 +18,7 @@ export const en = {
     language: 'Language',
     cleared: 'Cleared',
     clearedCount: (n: number, of: number) => `${n} of ${of} levels cleared`,
+    reset: 'Reset progress',
     resetTitle: 'Forget which levels you have cleared',
     resetConfirm: 'Erase progress?',
     soundOn: 'Sound on',
