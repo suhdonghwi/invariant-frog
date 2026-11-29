@@ -5,7 +5,6 @@ import { tilesNear, type TileWindow } from '../levels/tiles';
 import { t as messages } from '../i18n/i18n';
 import { BEAT, HOLD, ms, TICK } from '../motion';
 import { cameraRig, type Shot } from '../scene/cameraRig';
-import { sweepLength } from '../scene/labels/Region';
 import { frogWorld } from '../scene/frogs/frogWorld';
 import { sleep } from '../scene/sceneTime';
 import { runChecker } from './checkRun';
@@ -89,6 +88,7 @@ async function verifyRules(tok: Token, res: CheckResult, rules: Rule[], onFail: 
     const tag = await showHolds(tok, rule);
     if (!tok.alive) return null;
     reveal(rule, res);
+    sfx.ruleHolds();
     if (tag) useGame.setState({ callouts: [tag] });
     if (i < order.length - 1) {
       await sleep(ms(HOLD));
@@ -158,9 +158,6 @@ async function showHolds(tok: Token, rule: Rule): Promise<Callout | null> {
     return f && tok.alive ? { x: f.x, y: f.y, frog: f.id, text, tone: 'good' } : null;
   }
   const id = `check-${rule}-${++shown}`;
-  useGame.setState({ region: { ...region, id, tick: true } });
-  await sleep(ms(TICK));
-  if (!tok.alive) return null;
-  await sleep(ms(sweepLength(id) + BEAT - TICK));
-  return spot && tok.alive ? { ...spot, text, tone: 'good' } : null;
+  useGame.setState({ region: { ...region, id } });
+  return spot ? { ...spot, text, tone: 'good' } : null;
 }

@@ -109,6 +109,7 @@ async function sendFrogHome(f: FrogSim) {
 
 export async function sendFrogsHome(kind?: FrogKind): Promise<void> {
   const going = frogWorld.frogs.filter((f) => !f.leave && (!kind || f.kind === kind));
+  if (going.length) sfx.home();
   await Promise.all(going.map(sendFrogHome));
 }
 

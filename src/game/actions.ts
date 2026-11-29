@@ -105,7 +105,10 @@ export async function check(): Promise<'refused' | void> {
   const g = useGame.getState();
   if (g.busy || g.checking || !g.level) return;
   if (g.mode === 'tutorial') return tutorialCheck();
-  if (!g.formula || !g.formula.ok) return 'refused';
+  if (!g.formula || !g.formula.ok) {
+    sfx.error();
+    return 'refused';
+  }
   const out = await checkAndPlay(RULES);
   if (!out || out.failing) return;
   const now = useGame.getState();

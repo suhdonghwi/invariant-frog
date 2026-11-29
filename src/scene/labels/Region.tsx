@@ -1,7 +1,7 @@
-import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useEffectEvent, useMemo, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { useGame, type Region, type RegionTile } from '../../game/store';
+import { useGame, type Region } from '../../game/store';
 import { useExitFade, useLingering } from '../../hooks/presence';
 import { areaMask } from '../area/mask';
 import { GLSL_HEIGHT, instanced } from '../area/glsl';
@@ -10,7 +10,6 @@ import { wake } from '../awake';
 import { SLAB_H } from '../constants';
 import { origin } from '../origin';
 import { sceneNow, TIME_UNIFORM } from '../sceneTime';
-import { sfx } from '../../audio/sfx';
 import { LINGER, SHORT } from '../../motion';
 import { FADE_UNIFORMS, GLSL_FADE } from '../shaders/fade';
 import { RING_ALPHA, RING_COLORS, ringGeometry, WASH_ALPHA, WASH_COLORS, washGeometry } from './markStyle';
@@ -40,13 +39,12 @@ const vertex = /* glsl */ `
 ${GLSL_HEIGHT}
 ${GLSL_RING_POP}
 attribute vec3 aColor;
-attribute float aDelay;
 uniform float uT0;
 varying vec3 vColor;
 varying vec3 vWorld;
 varying float vA;
 void main() {
-  float a = clamp((uTime - uT0 - aDelay) / ${APPEAR.toFixed(2)}, 0.0, 1.0);
+  float a = clamp((uTime - uT0) / ${APPEAR.toFixed(2)}, 0.0, 1.0);
   float s = ringPopScale(a);
   vec2 tile = tileAt();
   vec4 w = vec4(position * vec3(s, 1.0, s) + vec3(tile.x, heightNow() * ${SLAB_H.toFixed(3)} + 0.012, -tile.y), 1.0);
@@ -81,66 +79,10 @@ function regionMaterial(alpha: number) {
   });
 }
 
-const TICKS = 10;
-const TICK_STEP = 0.06;
-const MAX_SPAN = 0.8;
-
-let lastSweep = { id: '', span: MAX_SPAN };
-export const sweepLength = (id: string) => (lastSweep.id === id ? lastSweep.span : MAX_SPAN) + APPEAR;
-const POP = 0.11;
-const onScreen = new THREE.Vector3();
-
-interface Sweep {
-  delays: number[];
-  ticks: number[];
-  span: number;
-}
-
-function sweep(tiles: RegionTile[], camera: THREE.Camera): Sweep {
-  const all = tiles.map((_, i) => i);
-  const seen = all.filter((i) => {
-    const p = onScreen.set(tiles[i].x, 0, -tiles[i].y).project(camera);
-    return p.z < 1 && Math.abs(p.x) <= 1 && Math.abs(p.y) <= 1;
-  });
-  const pick = seen.length ? seen : all;
-  const mx = pick.reduce((s, i) => s + tiles[i].x, 0) / pick.length;
-  const my = pick.reduce((s, i) => s + tiles[i].y, 0) / pick.length;
-  let sxx = 0;
-  let sxy = 0;
-  let syy = 0;
-  for (const i of pick) {
-    const dx = tiles[i].x - mx;
-    const dy = tiles[i].y - my;
-    sxx += dx * dx;
-    sxy += dx * dy;
-    syy += dy * dy;
-  }
-  const angle = 0.5 * Math.atan2(2 * sxy, sxx - syy);
-  let [ux, uy] = [Math.cos(angle), Math.sin(angle)];
-  if (uy < 0 || (uy === 0 && ux < 0)) [ux, uy] = [-ux, -uy];
-  const along = (i: number) => (tiles[i].x - mx) * ux + (tiles[i].y - my) * uy;
-  pick.sort((a, b) => along(a) - along(b));
-  const n = pick.length;
-  const span = Math.min((n - 1) * TICK_STEP, MAX_SPAN);
-  const at = (rank: number) => (n > 1 ? (span * rank) / (n - 1) : 0);
-  const [lo, hi] = [along(pick[0]), along(pick[n - 1])];
-  const delays = all.map((i) => (hi > lo ? span * THREE.MathUtils.clamp((along(i) - lo) / (hi - lo), 0, 1) : 0));
-  pick.forEach((i, rank) => (delays[i] = at(rank)));
-  const count = Math.min(TICKS, n);
-  const ticks = Array.from({ length: count }, (_, k) => (count > 1 ? (span * k) / (count - 1) : 0) + POP);
-  return { delays, ticks, span };
-}
-
-function useTicks(region: Region | null, plan: Sweep | null, t0: number) {
-  const play = useEffectEvent(() => {
-    if (!region || !plan) return;
-    wake(LINGER + plan.span);
-    if (!region.tick) return;
-    lastSweep = { id: region.id, span: plan.span };
-    const late = sceneNow() - t0;
-    sfx.ticks(plan.ticks.map((at) => at - late));
-  });
-  useEffect(() => play(), [region]);
+function useWake(region: Region | null) {
+  useEffect(() => {
+    if (region) wake(LINGER);
+  }, [region]);
 }
 
 const colors = (tones: Record<string, string>) => Object.fromEntries(Object.entries(tones).map(([k, v]) => [k, new THREE.Color(v)]));
@@ -158,13 +100,12 @@ export function OutlineRegion() {
   if (region && region.id !== shown?.id) setShown({ id: region.id, t0: sceneNow() });
   if (!region && shown) setShown(null);
   const t0 = shown?.t0 ?? 0;
-  const camera = useThree((s) => s.camera);
   const plan = useMemo(() => {
     if (!region) return null;
     const tiles = region.tiles(win);
-    return { tiles, sweep: region.tick && tiles.length ? sweep(tiles, camera) : null };
-  }, [region, win, camera]);
-  useTicks(region, plan?.sweep ?? null, t0);
+    return { tiles };
+  }, [region, win]);
+  useWake(region);
   const geoms = useMemo(() => {
     if (!plan) return null;
     const { tiles } = plan;
@@ -172,16 +113,13 @@ export function OutlineRegion() {
     const tile = new Float32Array(n * 2);
     const ringColor = new Float32Array(n * 3);
     const washColor = new Float32Array(n * 3);
-    const delay = new Float32Array(n);
-    const delays = plan.sweep?.delays;
     tiles.forEach((t, i) => {
       tile.set([t.x - origin.x, t.y - origin.y], i * 2);
       const [r, w] = [RING[t.tone], WASH[t.tone]];
       ringColor.set([r.r, r.g, r.b], i * 3);
       washColor.set([w.r, w.g, w.b], i * 3);
-      delay[i] = delays?.[i] ?? 0;
     });
-    const attrs = (color: Float32Array) => ({ aTile: [tile, 2], aColor: [color, 3], aDelay: [delay, 1] }) as const;
+    const attrs = (color: Float32Array) => ({ aTile: [tile, 2], aColor: [color, 3] }) as const;
     return { ring: instanced(ringGeometry, n, attrs(ringColor)), wash: instanced(washGeometry, n, attrs(washColor)), at: { x: origin.x, y: origin.y } };
   }, [plan]);
   useEffect(() => () => (geoms?.ring.dispose(), geoms?.wash.dispose()), [geoms]);

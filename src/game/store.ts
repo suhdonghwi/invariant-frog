@@ -116,7 +116,6 @@ export interface RegionTile {
 export interface Region {
   id: string;
   tiles: (win: TileWindow) => RegionTile[];
-  tick?: boolean;
 }
 
 export interface TutorialState {

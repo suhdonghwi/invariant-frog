@@ -8,8 +8,7 @@ import { cameraRig } from '../scene/cameraRig';
 import { clamp01, smoothstep } from '../scene/easing';
 import { frogWorld, type FrogSim } from '../scene/frogs/frogWorld';
 import { hopArcs } from '../scene/frogs/HopArcs';
-import { APPEAR } from '../scene/labels/Region';
-import { ARC_DRAW, BEAT, ms } from '../motion';
+import { ARC_DRAW, ms } from '../motion';
 import { after, sceneNow, sleep } from '../scene/sceneTime';
 import { sendFrogsHome } from './frogs';
 import { busyWhile, currentLevel } from './sequence';
@@ -17,7 +16,7 @@ import { busyWhile, currentLevel } from './sequence';
 export const SEE_THROUGH_RISE = 0.6;
 const TURNS = 2;
 export const ARC_AFTER_RISE = 0.1;
-const PROOF_PICTURE = SEE_THROUGH_RISE + ARC_AFTER_RISE + ARC_DRAW + APPEAR + BEAT;
+const PROOF_PICTURE = SEE_THROUGH_RISE + ARC_AFTER_RISE + ARC_DRAW;
 
 export function raiseSeeThrough(s: State, fade = 1): FrogSim {
   const L = currentLevel();
@@ -33,7 +32,6 @@ export function previewHop(s: State, fade = 1, ring = true): FrogSim {
   const f = raiseSeeThrough(s, fade);
   const [tx, ty] = tileOf(L, hop(L, s));
   hopArcs.add({ frog: f, tx, ty, t0: sceneNow() + SEE_THROUGH_RISE + ARC_AFTER_RISE, ring });
-  after(ms(SEE_THROUGH_RISE + ARC_AFTER_RISE + ARC_DRAW), () => ring && frogWorld.frogs.includes(f) && sfx.landing());
   return f;
 }
 
