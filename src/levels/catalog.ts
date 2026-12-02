@@ -90,7 +90,7 @@ ensures n <= i < n + 3;`,
         pitfalls: [
           { formula: 'i <= n', message: 'Real frogs do pass `n` here: from `i = n - 1`, one hop lands on `n + 2`.' },
           { formula: '0 <= i <= n', message: 'Real frogs do pass `n` here: from `i = n - 1`, one hop lands on `n + 2`.' },
-          { formula: 'i >= 0', message: 'A frog on your region could stop far past `n`. How far past can a real one get?' },
+          { formula: 'i >= 0', message: 'A frog in your region could stop far past `n`. How far past can a real one get?' },
         ],
         intro: 'Grab three at a time until you have at least `n`. You may end up past `n`. By how much?',
         hints: [
@@ -173,7 +173,7 @@ ensures hi <= lo <= hi + 1;`,
             message: 'When `lo` and `hi` are next to each other, one hop makes them trade places. The fence has to let that one hop through.',
           },
           { formula: 'lo < hi', message: 'Some eggs already have `lo` equal to `hi`.' },
-          { formula: 'lo <= hi + 2', message: 'Too loose: a frog on your region could stop two past `hi`.' },
+          { formula: 'lo <= hi + 2', message: 'Too loose: a frog in your region could stop two past `hi`.' },
         ],
         intro: 'Two ends step toward each other until they meet or cross. Overshoot again, but this time both ends move.',
         hints: [
@@ -330,7 +330,7 @@ ensures y % 2 == 0;`,
         pitfalls: [
           { formula: '(x + y) % 2 == 0', message: 'The hop keeps `x + y` even, but your region also lets `x` go negative.' },
           { formula: 'y % 2 == 0', message: 'That is just the postcondition. Do all eggs sit there?' },
-          { formula: 'x >= 0', message: 'Frogs never go below `x = 0`. But some tiles on your region stop with an odd `y`.' },
+          { formula: 'x >= 0', message: 'Frogs never go below `x = 0`. But some tiles in your region stop with an odd `y`.' },
         ],
         intro: 'The eggs lie in a checkerboard pattern. Every frog hops diagonally until `x` reaches `0`.',
         hints: [
@@ -547,7 +547,7 @@ ensures r * r <= n < (r + 1) * (r + 1);`,
         solutions: ['r * r <= n', 'r >= 0 && r * r <= n'],
         pitfalls: [
           { formula: 'r <= n', message: 'Real frogs stay under a curve, not just under the diagonal: at `n = 2`, `r = 2` is too big.' },
-          { formula: 'r >= 0', message: 'A frog on your region could stop with `r * r` already past `n`.' },
+          { formula: 'r >= 0', message: 'A frog in your region could stop with `r * r` already past `n`.' },
           { formula: 'n < (r + 1) * (r + 1)', message: 'That half of the postcondition comes free when the loop stops. Your region needs the half that holds while it runs.' },
         ],
         intro: 'To find the integer square root, count `r` up while the next square still fits under `n`.',
@@ -669,7 +669,7 @@ ensures exists 0 <= k < n: A[k] == m;`,
         pitfalls: [
           {
             formula: 'forall 0 <= k < i: A[k] <= m',
-            message: 'Biggest So Far’s answer says `m` is big enough, but not that `m` is one of the cells: a frog with `m = 100` sits on your region.',
+            message: 'Biggest So Far’s answer says `m` is big enough, but not that `m` is one of the cells: a frog with `m = 100` sits in your region.',
           },
           {
             formula: 'forall 0 <= k < i: A[k] <= m && exists 0 <= k < i: A[k] == m',

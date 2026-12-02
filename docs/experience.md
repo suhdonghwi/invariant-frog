@@ -44,8 +44,8 @@ adding UI.
 - **A failure looks the same whether or not a real frog gets there** (see
   design.md, *See-through frogs*). The caption opens with the rule's name
   ("**Exit fails.**"), says what fails in general in one clause, then gives the
-  counterexample, putting the area first: "your area says a frog could be at
-  …". When the area matches a known wrong answer, that answer's message sits
+  counterexample, putting the region first: "your region says a frog could be at
+  …". When the region matches a known wrong answer, that answer's message sits
   below a line, as the question to act on.
 - **Typing is the cancel.** In a level the formula box stays editable while a
   check runs or its replay plays (a counterexample replayed from a red light
@@ -102,7 +102,7 @@ adding UI.
   never a blank page. A checker that can't run here is said on the home screen
   and at the start of the tutorial, with the next step to take, and the
   tutorial's checks then offer a way on instead of waiting.
-- **Reset puts the screen back as the level opened**; the area and its
+- **Reset puts the screen back as the level opened**; the region and its
   verdicts stay, since those are the learner's work.
 
 ## The tutorial

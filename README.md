@@ -1,6 +1,6 @@
 # Invariant Frog
 
-A visual intro to loop invariants: draw an area that frogs can never hop out of. Play it at [invariant.donghwi.me](https://invariant.donghwi.me).
+A visual intro to loop invariants: draw a region that frogs can never hop out of. Play it at [invariant.donghwi.me](https://invariant.donghwi.me).
 
 ## Running
 

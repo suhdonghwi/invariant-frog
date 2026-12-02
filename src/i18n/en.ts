@@ -106,10 +106,10 @@ export const en = {
   rulesCard: {
     title: 'The three rules',
     intro:
-      'With Initialization and Maintenance, every frog always stays on your region.\nAdd Exit, and a frog can only stop on a goal.',
-    initialization: 'Every egg is on the region.',
-    maintenance: 'Every hop lands on the region.',
-    exit: 'Every stop on the region is a goal.',
+      'With Initialization and Maintenance, every frog always stays in your region.\nAdd Exit, and a frog can only stop on a goal.',
+    initialization: 'Every egg is in the region.',
+    maintenance: 'Every hop lands in the region.',
+    exit: 'Every stop in the region is a goal.',
   },
 
   syntax: {
@@ -158,12 +158,12 @@ export const en = {
       `**Maintenance fails.** ${note}For example, ${region} says a frog could be at ${from}, and from there a hop lands on ${to}.`,
     offGoalTag: 'stops, but not on a goal',
     holdsTag: {
-      initialization: 'every egg is on the region',
-      maintenance: 'every hop lands on the region',
-      exit: 'every stop on the region is a goal',
+      initialization: 'every egg is in the region',
+      maintenance: 'every hop lands in the region',
+      exit: 'every stop in the region is a goal',
     } satisfies Record<Rule, string>,
     offGoal: (state: string, region: string, note = '') =>
-      `**Exit fails.** ${note}Some stops on ${region} aren’t goals. For example, ${region} says a frog could be at ${state}, and it would stop there.`,
+      `**Exit fails.** ${note}Some stops in ${region} aren’t goals. For example, ${region} says a frog could be at ${state}, and it would stop there.`,
   },
 
   langErrors: {
@@ -250,56 +250,56 @@ export const en = {
       'These blue slabs are a **region**. A region is a claim: **“while the loop runs, frogs never leave this region.”**',
     exBadTag: 'stops, but not on a goal',
     exWhy:
-      'Why does that help? If a frog stopped on one of these red tiles, it would stop off a goal, and the program would be wrong.\n\nBut these tiles are off the region. If every frog is always on the region, as it claims, no frog can ever reach a red tile.',
-    exEndings: 'On the region, the loop can only stop in this one column, and every tile of it is a goal. So if the claim holds and frogs never leave the region, **a frog can only stop on a goal**.',
-    exEndingTag: 'a stop on the region',
+      'Why does that help? If a frog stopped on one of these red tiles, it would stop off a goal, and the program would be wrong.\n\nBut these tiles are outside the region. If every frog is always in the region, as it claims, no frog can ever reach a red tile.',
+    exEndings: 'In the region, the loop can only stop in this one column, and every tile of it is a goal. So if the claim holds and frogs never leave the region, **a frog can only stop on a goal**.',
+    exEndingTag: 'a stop in the region',
     exRules:
-      'So to show that the program works for every input, these three conditions are enough:\n\n- **Initialization:** every egg is on the region.\n- **Maintenance:** every hop lands on the region.\n- **Exit:** every stop on the region is a goal.',
+      'So to show that the program works for every input, these three conditions are enough:\n\n- **Initialization:** every egg is in the region.\n- **Maintenance:** every hop lands in the region.\n- **Exit:** every stop in the region is a goal.',
     backToOurs: 'On to our loop',
 
     draw: 'This time, you draw the region. Type any condition on `i` and `n`: the tiles where it’s true rise as **slabs**.\n\nTry something like `i == 2`, `i % 2 == 0` or `i < n`.',
-    askInitialization: '**Rule 1 · Initialization:** every egg must be on your region.\n\nChange your region so **every egg is on it**, then press **Check**.',
+    askInitialization: '**Rule 1 · Initialization:** every egg must be in your region.\n\nChange your region so **every egg is in it**, then press **Check**.',
     nudgeInitialization: 'Every egg has the same `i`. What is it?',
     passedInitialization:
-      'Correct! Every egg is on your region: **Initialization** holds.\n\nThe checker doesn’t need to run the program. It reasons about your formula, like solving an equation, to check that the rule holds on every tile of your region.',
-    questionInitialization: 'Is every egg on it?',
+      'Correct! Every egg is in your region: **Initialization** holds.\n\nThe checker doesn’t need to run the program. It reasons about your formula, like solving an equation, to check that the rule holds on every tile of your region.',
+    questionInitialization: 'Is every egg in it?',
     afterDemoInitialization: (mine: string) => `\`i == n\` only covers the egg at \`n = 0\`, while yours, ${mine}, covers every egg.`,
-    afterOwnInitialization: (mine: string) => `Your first try left some eggs off the region, but ${mine} covers every egg.`,
+    afterOwnInitialization: (mine: string) => `Your first try left some eggs outside the region, but ${mine} covers every egg.`,
 
-    ruleMaintenance: 'Next rule.\n\n**Rule 2 · Maintenance:** every hop lands on your region. From any tile of it, one hop lands on it again.',
-    askMaintenance: 'Now change your region so **every hop lands on it**. The checker tests rules 1 and 2 together.',
+    ruleMaintenance: 'Next rule.\n\n**Rule 2 · Maintenance:** every hop lands in your region. From any tile of it, one hop lands in it again.',
+    askMaintenance: 'Now change your region so **every hop lands in it**. The checker tests rules 1 and 2 together.',
     nudgeMaintenance: 'Every frog starts at `i = 0`, and a hop only ever increases `i`.',
     seeThroughMaintenance:
       'The checker put a see-through frog there. It doesn’t matter whether a real frog ever gets there: your region claims one could.',
     passedMaintenance:
-      'Correct! Every hop lands on your region: **Maintenance** holds.',
+      'Correct! Every hop lands in your region: **Maintenance** holds.',
     questionMaintenance: 'Would it still pass the Maintenance rule?',
 
     together:
-      'With rules 1 and 2 together, a frog never leaves your region: every frog starts on it, and no number of hops takes it off.\n\nThat’s why it’s called an **invariant**: with every hop the state changes, but “it is on the region” stays true.',
-    stillOnTag: 'still on your region',
+      'With rules 1 and 2 together, a frog never leaves your region: every frog starts in it, and no number of hops takes it out.\n\nThat’s why it’s called an **invariant**: with every hop the state changes, but “it is in the region” stays true.',
+    stillOnTag: 'still in your region',
 
     leadExit:
-      'A frog that reaches a striped tile stops there. The outlined tiles are where frogs stop on this region.\n\n**So does a frog that stops on the region always stop on a goal?** The third rule makes sure of that.',
+      'A frog that reaches a striped tile stops there. The outlined tiles are where frogs stop in this region.\n\n**So does a frog that stops in the region always stop on a goal?** The third rule makes sure of that.',
 
     askExit:
-      '**Rule 3 · Exit:** every stop on your region must be a goal.\n\nChange your region so **every stop on it is a goal**, then press **Check**. The checker now tests all three rules.',
+      '**Rule 3 · Exit:** every stop in your region must be a goal.\n\nChange your region so **every stop in it is a goal**, then press **Check**. The checker now tests all three rules.',
     nudgeExit: 'A real frog’s `i` never passes `n`. Does your region say so?',
     objection:
       '“But `i` can never pass `n`!” True: no real frog gets here. Still, your region claims “a frog could be here too”. The region is too large.',
     objectionDemo:
       '“But `i` can never pass `n`!” True: no real frog gets here.\n\nStill, the region `i >= 0` claims “a frog could be on any tile where `i >= 0`”. Checking that claim covers tiles where `i` is greater than `n` too.',
-    passedExit: 'Correct! Every stop on your region is a goal: **Exit** holds.',
+    passedExit: 'Correct! Every stop in your region is a goal: **Exit** holds.',
     questionExit: 'Would it pass all three rules?',
     afterDemoExit: (mine: string) =>
       `\`i >= 0\` isn’t false: no real frog ever leaves the region \`i >= 0\`. But it is too weak to prove the postcondition we want.\n\nYour region ${mine} narrows down where frogs can be just enough, so it is strong enough to prove the postcondition.`,
     afterOwnExit: (weak: string, mine: string) =>
       `Your earlier region ${weak} was a true claim too, but it left room to stop off a goal, so it was too weak to prove the postcondition.\n\nYour region ${mine} closes that gap: it is strong enough to prove it.`,
     twoWays:
-      'To sum up:\n\n- Failing **rule 1 or 2** means a frog could be off the region.\n- Failing **rule 3** means some frog on the region could stop off a goal.\n\nA region proves the program only when it passes all three.',
+      'To sum up:\n\n- Failing **rule 1 or 2** means a frog could be outside the region.\n- Failing **rule 3** means some frog in the region could stop off a goal.\n\nA region proves the program only when it passes all three.',
 
     wrapUp: (mine: string) =>
-      `Your region ${mine} passes all three rules:\n\n- **Initialization:** every egg is on it.\n- **Maintenance:** every hop lands on it.\n- **Exit:** every stop on it is a goal.\n\nSo every frog that stops, stops on a goal. You’ve proved our loop correct for infinitely many inputs! 🎉`,
+      `Your region ${mine} passes all three rules:\n\n- **Initialization:** every egg is in it.\n- **Maintenance:** every hop lands in it.\n- **Exit:** every stop in it is a goal.\n\nSo every frog that stops, stops on a goal. You’ve proved our loop correct for infinitely many inputs! 🎉`,
     finish: 'Finish',
   },
 };
