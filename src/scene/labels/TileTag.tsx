@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useGame } from '../../game/store';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { useExitFade } from '../../hooks/presence';
 import { keepAlive } from '../awake';
 import { sceneNow } from '../sceneTime';

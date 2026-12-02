@@ -16,7 +16,7 @@ export interface Reveal {
   run: boolean;
   step: boolean;
   formula: boolean;
-  area: boolean;
+  region: boolean;
   lights: Rule[];
   awake: Rule[];
 }
@@ -31,7 +31,7 @@ const FULL_REVEAL: Reveal = {
   run: true,
   step: true,
   formula: true,
-  area: true,
+  region: true,
   lights: RULES,
   awake: RULES,
 };
@@ -46,7 +46,7 @@ export const EMPTY_REVEAL: Reveal = {
   run: false,
   step: false,
   formula: false,
-  area: false,
+  region: false,
   lights: [],
   awake: [],
 };

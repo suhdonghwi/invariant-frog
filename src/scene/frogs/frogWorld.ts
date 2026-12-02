@@ -7,7 +7,7 @@ import { BASE, HATCH_GROW, ms, TICK } from '../../motion';
 import { clamp01 } from '../easing';
 import { after, sceneNow } from '../sceneTime';
 import { goalEvents, landEvents } from '../tileEvents';
-import { HATCH_PRESS, TAKEOFF_PRESS } from '../area/landBounce';
+import { HATCH_PRESS, TAKEOFF_PRESS } from '../region/landBounce';
 import { TOUCH } from './motion';
 import type { Slot } from './occupancy';
 

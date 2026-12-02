@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useGame } from '../../game/store';
 import { hopFrom, tileState } from '../../levels/tiles';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { yawToward } from '../frogs/frogWorld';
 import { occupancy } from '../frogs/occupancy';
 import { HopLine } from '../frogs/HopLine';

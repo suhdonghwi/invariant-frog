@@ -19,7 +19,7 @@ import { busyWhile, currentLevel, type Token } from './sequence';
 export interface CounterexampleOptions {
   prefix?: string;
   note?: string;
-  area?: string;
+  region?: string;
   tone?: CaptionTone;
   extra?: string;
   seeThroughExtra?: string;
@@ -78,11 +78,11 @@ const FARTHEST = 1_000_000_000n;
 const withinReach = (cex: Counterexample) =>
   [cex.state, cex.next].every((s) => !s || Object.values(s).every((v) => (Array.isArray(v) ? v : [v]).every((x) => x <= FARTHEST && x >= -FARTHEST)));
 
-function told(cex: Counterexample, area: string, note: string, broken: string): string {
+function told(cex: Counterexample, region: string, note: string, broken: string): string {
   const say = messages().verdicts;
-  if (cex.rule === 'initialization') return say.startsOutside(fmt(cex.state), area, note) + broken;
-  if (cex.rule === 'maintenance' && cex.next) return say.landsOutside(fmt(cex.state), fmt(cex.next), area, note) + broken;
-  return say.offGoal(fmt(cex.state), area, note);
+  if (cex.rule === 'initialization') return say.startsOutside(fmt(cex.state), region, note) + broken;
+  if (cex.rule === 'maintenance' && cex.next) return say.landsOutside(fmt(cex.state), fmt(cex.next), region, note) + broken;
+  return say.offGoal(fmt(cex.state), region, note);
 }
 
 export async function counterexample(tok: Token, cex: Counterexample, opts: CounterexampleOptions) {
@@ -91,9 +91,9 @@ export async function counterexample(tok: Token, cex: Counterexample, opts: Coun
   const say = messages().verdicts;
   const prefix = opts.prefix ?? '';
   const note = opts.note ?? (cex.far ? say.far : '');
-  const area = opts.area ?? say.yourArea;
+  const region = opts.region ?? say.yourRegion;
   const broken = cex.broken ? (cex.rule === 'maintenance' ? say.noLongerHolds(cex.broken) : say.falseThere(cex.broken)) : '';
-  const text = prefix + told(cex, area, note, broken);
+  const text = prefix + told(cex, region, note, broken);
   if (!withinReach(cex)) {
     await sendFrogsHome();
     if (!tok.alive) return;
@@ -107,7 +107,7 @@ export async function counterexample(tok: Token, cex: Counterexample, opts: Coun
   if (cex.rule === 'initialization') {
     await sleep(ms(BEAT));
     if (!tok.alive) return;
-    markFailure(cex.rule, x, y, say.startsOutsideTag(area));
+    markFailure(cex.rule, x, y, say.startsOutsideTag(region));
     finish(cex, opts, text);
     return;
   }
@@ -118,7 +118,7 @@ export async function counterexample(tok: Token, cex: Counterexample, opts: Coun
     after(ms(SEE_THROUGH_RISE + ARC_AFTER_RISE), () => tok.alive && traceHop(L, state, next, ARC_DRAW));
     await sleep(ms(SEE_THROUGH_RISE + ARC_AFTER_RISE + ARC_DRAW));
     if (!tok.alive) return;
-    markFailure(cex.rule, x, y, say.landsOutsideTag(area), frog);
+    markFailure(cex.rule, x, y, say.landsOutsideTag(region), frog);
   } else {
     const frog = raiseSeeThrough(cex.state);
     await sleep(ms(SEE_THROUGH_RISE + BEAT));

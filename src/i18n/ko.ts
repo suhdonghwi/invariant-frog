@@ -68,7 +68,7 @@ export const ko: Messages = {
 
   formula: {
     replay: '반례 다시 보기',
-    area: '영역',
+    region: '영역',
     placeholder: (names) => `${names}에 대한 조건`,
     check: '검사',
   },
@@ -147,27 +147,27 @@ export const ko: Messages = {
     longOnly: (rule, max) => `**${rule}** 규칙이 깨집니다. 다만 길이가 ${max}보다 긴 배열에서만 깨져서 여기에 보여 줄 수 없습니다. 영역이 모든 길이에서 성립하는지 살펴보세요.`,
     elsewhere: (here, there) => `지금 보이는 곳(\`${here}\`) 근처에는 문제가 없지만, \`${there}\`에서는 깨집니다.`,
     showThere: (there) => `${there}에서 보기`,
-    yourArea: '영역',
-    theArea: '이 영역',
+    yourRegion: '영역',
+    theRegion: '이 영역',
     noLongerHolds: (part) => ` 여기서는 \`${part}\` 조건이 깨집니다.`,
     falseThere: (part) => ` 여기서는 \`${part}\` 조건이 거짓입니다.`,
-    startsOutsideTag: (area) => `${area} 밖에서 출발`,
-    startsOutside: (state, area, note = '') => `**초기화 규칙이 깨집니다.** ${note}${area} 밖에 있는 알이 있습니다. 예를 들어 ${state}의 알이 그렇습니다.`,
-    landsOutsideTag: (area) => `${area} 밖에 착지`,
-    landsOutside: (from, to, area, note = '') =>
-      `**유지 규칙이 깨집니다.** ${note}예를 들어 ${area}은 ${from}에도 개구리가 있을 수 있다고 하는데, 거기서 한 번 뛰면 ${to}에 착지합니다.`,
+    startsOutsideTag: (region) => `${region} 밖에서 출발`,
+    startsOutside: (state, region, note = '') => `**초기화 규칙이 깨집니다.** ${note}${region} 밖에 있는 알이 있습니다. 예를 들어 ${state}의 알이 그렇습니다.`,
+    landsOutsideTag: (region) => `${region} 밖에 착지`,
+    landsOutside: (from, to, region, note = '') =>
+      `**유지 규칙이 깨집니다.** ${note}예를 들어 ${region}은 ${from}에도 개구리가 있을 수 있다고 하는데, 거기서 한 번 뛰면 ${to}에 착지합니다.`,
     offGoalTag: '멈췄지만 목표가 아님',
     holdsTag: {
       initialization: '모든 알이 영역 위에',
       maintenance: '모든 점프가 영역 위에 착지',
       exit: '영역 위에서 멈추는 곳은 모두 목표',
     },
-    offGoal: (state, area, note = '') =>
-      `**탈출 규칙이 깨집니다.** ${note}${area} 위에서 멈추는 곳 중에 목표가 아닌 곳이 있습니다. 예를 들어 ${area}에 따르면 ${state}에 개구리가 있을 수 있는데, 거기서 멈춥니다.`,
+    offGoal: (state, region, note = '') =>
+      `**탈출 규칙이 깨집니다.** ${note}${region} 위에서 멈추는 곳 중에 목표가 아닌 곳이 있습니다. 예를 들어 ${region}에 따르면 ${state}에 개구리가 있을 수 있는데, 거기서 멈춥니다.`,
   },
 
   langErrors: {
-    anArea: '영역',
+    aRegion: '영역',
     anIndex: '첨자',
     aBound: '범위의 끝',
     isArray: (name) => `${name}은(는) 배열입니다. \`${name}[0]\`처럼 원소 하나를 쓰세요`,
@@ -245,7 +245,7 @@ export const ko: Messages = {
     endlessTag: '알은 끝없이 이어짐',
     detour: '알을 무한히 깨뜨리지 않아도 프로그램이 올바르다는 것을 확신할 수 있습니다. 잠깐 다른 장면으로 가봅시다.',
     exWorld: '이것은 다른 루프입니다. 개구리들은 알에서 부화해서 오른쪽으로 쭉 뛰다가 멈춥니다.\n\n이 루프도 알이 위아래로 끝없이 이어집니다.',
-    exArea:
+    exRegion:
       '이 파란 블록이 **영역**입니다. 영역을 그린다는 것은 **“루프를 실행하는 동안 개구리는 이 영역을 벗어나지 않는다”**고 주장하는 것입니다.',
     exBadTag: '멈췄지만 목표가 아님',
     exWhy:

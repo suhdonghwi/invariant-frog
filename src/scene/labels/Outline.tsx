@@ -3,8 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
 import { useGame, type Outline } from '../../game/store';
 import { useExitFade, useLingering } from '../../hooks/presence';
-import { areaMask } from '../area/mask';
-import { GLSL_HEIGHT, instanced } from '../area/glsl';
+import { regionMask } from '../region/mask';
+import { GLSL_HEIGHT, instanced } from '../region/glsl';
 import { AtOrigin } from '../AtOrigin';
 import { wake } from '../awake';
 import { SLAB_H } from '../constants';
@@ -75,7 +75,7 @@ function tileOutlineMaterial(alpha: number) {
     fragmentShader: fragment,
     transparent: true,
     depthWrite: false,
-    uniforms: { uTime: TIME_UNIFORM, uT0: { value: 0 }, uOut: { value: 1 }, uAlpha: { value: alpha }, uTileShift: { value: new THREE.Vector2() }, ...FADE_UNIFORMS, ...areaMask.uniforms },
+    uniforms: { uTime: TIME_UNIFORM, uT0: { value: 0 }, uOut: { value: 1 }, uAlpha: { value: alpha }, uTileShift: { value: new THREE.Vector2() }, ...FADE_UNIFORMS, ...regionMask.uniforms },
   });
 }
 

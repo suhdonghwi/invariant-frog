@@ -16,7 +16,7 @@ import { FADE_UNIFORMS, fadeRadius, GLSL_FADE } from '../shaders/fade';
 import { GLSL_GOAL, goalUniforms } from '../shaders/goal';
 import { GLSL_MASK, instanced } from './glsl';
 import { GLSL_LAND, LAND_BULGE, landUniforms } from './landBounce';
-import { areaMask, MASK_REACH } from './mask';
+import { regionMask, MASK_REACH } from './mask';
 import { VisibleCells } from './visibleCells';
 
 const CORNER = 0.07;
@@ -255,7 +255,7 @@ export function Slabs({ level, dim, showStop, showGoal }: { level: CompiledLevel
           uDigits: { value: getDigitTexture() },
           ...axisNameUniforms(),
           ...FADE_UNIFORMS,
-          ...areaMask.uniforms,
+          ...regionMask.uniforms,
           ...landUniforms(),
           ...originUniforms(),
           uGrid: { value: new THREE.Vector2() },
@@ -269,7 +269,7 @@ export function Slabs({ level, dim, showStop, showGoal }: { level: CompiledLevel
         fragmentShader: shadowFragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { ...areaMask.uniforms, uGrid: material.uniforms.uGrid },
+        uniforms: { ...regionMask.uniforms, uGrid: material.uniforms.uGrid },
       }),
     [material],
   );

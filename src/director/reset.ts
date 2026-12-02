@@ -1,5 +1,5 @@
 import { useGame } from '../game/store';
-import { field } from '../scene/area/field';
+import { field } from '../scene/region/field';
 import { frogWorld } from '../scene/frogs/frogWorld';
 import { hopArcs } from '../scene/frogs/HopArcs';
 import { hatchFx } from '../scene/frogs/Hatch';

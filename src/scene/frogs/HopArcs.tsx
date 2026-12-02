@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { create } from 'zustand';
 import { useGame } from '../../game/store';
 import { planeKey } from '../../levels/inputs';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { clamp01 } from '../easing';
 import { AtOrigin } from '../AtOrigin';
 import { uploadInstances } from '../instances';

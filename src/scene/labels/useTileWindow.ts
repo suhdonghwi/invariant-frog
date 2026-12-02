@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useRef, useState } from 'react';
 import type { TileWindow } from '../../levels/tiles';
-import { MASK_REACH } from '../area/mask';
+import { MASK_REACH } from '../region/mask';
 import { cameraRig } from '../cameraRig';
 import { viewRadius } from '../shaders/fade';
 

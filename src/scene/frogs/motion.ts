@@ -1,5 +1,5 @@
 import { CHEER, HATCH_GROW, MICRO, SHORT } from '../../motion';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { bump, clamp01, popIn, smoothstep } from '../easing';
 import type { FrogSim } from './frogWorld';
 import { reducedMotion } from '../../motion';

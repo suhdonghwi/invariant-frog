@@ -1,7 +1,7 @@
 import { Fragment, useEffect } from 'react';
 import { clickTile, tileClickable } from '../../director/controls';
 import { useGame } from '../../game/store';
-import { AreaLayer } from '../area/AreaLayer';
+import { RegionLayer } from '../region/RegionLayer';
 import { cameraRig } from '../cameraRig';
 import { Floor } from '../floor/Floor';
 import { Frogs } from '../frogs/Frogs';
@@ -39,10 +39,10 @@ export function LevelScene() {
         onTile={clickTile}
         clickable={tileClickable}
       />
-      <AreaLayer
+      <RegionLayer
         level={level}
         inputs={inputs}
-        area={reveal.area ? valid : null}
+        region={reveal.region ? valid : null}
         dim={formula !== null && !formula.ok}
         showStop={reveal.stop}
         showGoal={reveal.goals}

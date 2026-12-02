@@ -26,18 +26,18 @@ void main() {
 }
 `;
 
-function evaluator(level: CompiledLevel, area: Expr | null) {
+function evaluator(level: CompiledLevel, region: Expr | null) {
   return /* glsl */ `
 precision highp float;
 precision highp int;
 uniform ivec2 uOrigin;
-${levelGlsl(level, { area })}
+${levelGlsl(level, { region })}
 void main() {
   ivec2 t = uOrigin + ivec2(gl_FragCoord.xy);
   bool exists = uExists && L_exists(t);
   bool stop = exists && L_stop(t);
   gl_FragColor = vec4(
-    exists && L_area(t) ? 1.0 : 0.0,
+    exists && L_region(t) ? 1.0 : 0.0,
     0.0,
     stop ? 1.0 : 0.0,
     ((stop && L_goal(t) ? 1.0 : 0.0) + (exists && L_egg(t) ? 2.0 : 0.0)) / 3.0
@@ -80,7 +80,7 @@ interface Pending extends Shown {
   ready: boolean;
 }
 
-class AreaMask {
+class RegionMask {
   readonly uniforms = {
     uMask: { value: null as THREE.Texture | null },
     uMaskOrigin: { value: new THREE.Vector2() },
@@ -137,8 +137,8 @@ class AreaMask {
     return this.current.tag;
   }
 
-  private program(level: CompiledLevel, area: Expr | null) {
-    const source = evaluator(level, area);
+  private program(level: CompiledLevel, region: Expr | null) {
+    const source = evaluator(level, region);
     let material = this.programs.get(source);
     if (material) this.programs.delete(source);
     else material = shader(source, { ...inputUniforms(level), uOrigin: { value: new THREE.Vector2() } });
@@ -159,8 +159,8 @@ class AreaMask {
     this.shown++;
   }
 
-  show(level: CompiledLevel, area: Expr | null, tag: unknown = null) {
-    this.pending = { material: this.program(level, area), level, tag, started: false, ready: false };
+  show(level: CompiledLevel, region: Expr | null, tag: unknown = null) {
+    this.pending = { material: this.program(level, region), level, tag, started: false, ready: false };
   }
 
   clear() {
@@ -282,6 +282,6 @@ class AreaMask {
   }
 }
 
-export const areaMask = new AreaMask({ wave: true, readBack: true });
+export const regionMask = new RegionMask({ wave: true, readBack: true });
 
-export const failMask = new AreaMask({ wave: false, readBack: false });
+export const failMask = new RegionMask({ wave: false, readBack: false });

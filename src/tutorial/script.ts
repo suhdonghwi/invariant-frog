@@ -281,7 +281,7 @@ export async function demo(
   }
   const verdict = opts.guessedRight === undefined ? undefined : opts.guessedRight ? messages().tutorial.guessedRight : messages().tutorial.guessedWrong;
   const tone = opts.guessedRight ? 'success' : 'fail';
-  const out = await checkAndPlay(rules, () => ({ prefix: verdict, tone, seeThroughExtra: opts.seeThroughExtra, area: messages().verdicts.theArea, action: nextAfterCounterexample }), gen);
+  const out = await checkAndPlay(rules, () => ({ prefix: verdict, tone, seeThroughExtra: opts.seeThroughExtra, region: messages().verdicts.theRegion, action: nextAfterCounterexample }), gen);
   gen.guard();
   if (out?.failing) await holdCaption(gen);
   void sendFrogsHome();

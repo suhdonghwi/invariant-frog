@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { Check, X } from 'lucide-react';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import type { FrogSim } from '../frogs/frogWorld';
 
 export type TagTone = 'info' | 'good' | 'fail';

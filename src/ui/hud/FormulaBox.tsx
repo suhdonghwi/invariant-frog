@@ -66,7 +66,7 @@ export function FormulaBox() {
         className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-2xl border-2 bg-white py-1.25 pr-2.5 pl-4 shadow-card compact:gap-x-2 compact:pr-2 compact:pl-3 transition-colors duration-150 ${shownError ? 'border-fail/50' : 'border-brand/30 focus-within:border-brand/65'} ${spot === 'formula' ? 'spotlight' : ''}`}
       >
         <span className="flex items-center gap-1.75 compact:ml-0.5 font-display text-xs font-semibold tracking-[0.08em] text-brand uppercase before:size-3 before:-translate-y-px before:rounded-sm before:bg-slab before:shadow-slab">
-          <span className="compact:sr-only">{tr.formula.area}</span>
+          <span className="compact:sr-only">{tr.formula.region}</span>
         </span>
         <div className={`grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] ${locked ? 'cursor-default opacity-60' : ''}`}>
           <div aria-hidden className={`${TEXT} pointer-events-none text-ink`}>
@@ -78,7 +78,7 @@ export function FormulaBox() {
             rows={1}
             value={formulaText}
             placeholder={placeholder}
-            aria-label={tr.formula.area}
+            aria-label={tr.formula.region}
             aria-invalid={shownError ? true : undefined}
             aria-describedby={shownError ? errorId : undefined}
             readOnly={locked || (mode === 'tutorial' && (busy || checking))}
