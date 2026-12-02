@@ -4,7 +4,7 @@ import { RULES, type Rule } from '../checker/types';
 import { stepFrogs } from '../director/controls';
 import { hatch, HATCHED_MS, placeFrog, sendFrogsHome, testEggs } from '../director/frogs';
 import { playProof, previewHop } from '../director/seeThrough';
-import { eggRegion, endingsRegion, joinRegions } from '../director/regions';
+import { eggOutline, endingsOutline, joinOutlines } from '../director/outlines';
 import { resetFrogs } from '../director/reset';
 import type { Token } from '../director/sequence';
 import { useGame, type Reveal } from '../game/store';
@@ -249,7 +249,7 @@ export const STEPS: Step[] = [
     scene: { example: true, reveal: EXAMPLE_DRAWN, formula: EXAMPLE_AREA, focus: EXAMPLE_BOARD },
     run: (gen) =>
       beat(gen, T().exEndings, {
-        region: endingsRegion('good'),
+        outline: endingsOutline('good'),
         callouts: [{ x: 4, y: 3, text: T().exEndingTag, tone: 'good' }],
       }),
   },
@@ -258,7 +258,7 @@ export const STEPS: Step[] = [
     run: (gen) =>
       beat(gen, T().exRules, {
         label: T().backToOurs,
-        region: joinRegions('eggs-endings', eggRegion('good'), endingsRegion('good')),
+        outline: joinOutlines('eggs-endings', eggOutline('good'), endingsOutline('good')),
         callouts: [
           { x: 0, y: 2, text: holds().initialization, tone: 'good' },
           { x: 4, y: 3, text: holds().exit, tone: 'good' },
@@ -294,7 +294,7 @@ export const STEPS: Step[] = [
       useGame.getState().setReveal(AWAKE_INITIALIZATION);
       await passStage(gen, 'initialization', {
         ask: T().askInitialization,
-        region: eggRegion('info'),
+        outline: eggOutline('info'),
         nudge: T().nudgeInitialization,
       });
     },
@@ -352,7 +352,7 @@ export const STEPS: Step[] = [
     scene: { reveal: AWAKE_MAINTENANCE, formula: 'learner', focus: BOARD },
     run: async (gen) => {
       await beat(gen, T().leadExit, {
-        region: endingsRegion('info'),
+        outline: endingsOutline('info'),
         prepare: resetFrogs,
       });
       useGame.getState().setReveal(AWAKE_ALL);

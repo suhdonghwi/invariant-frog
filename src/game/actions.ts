@@ -53,7 +53,7 @@ export function resetScreen() {
   const { level, busy } = useGame.getState();
   if (!level || busy) return;
   resetFrogs();
-  useGame.setState({ inputs: startInputs(level), caption: openingCaption(level), callouts: [], region: null });
+  useGame.setState({ inputs: startInputs(level), caption: openingCaption(level), callouts: [], outline: null });
   cameraRig.opening(level, true);
 }
 
@@ -62,7 +62,7 @@ export function changeInputs(next: Inputs) {
   if (busy) return;
   if (planeKey(next) !== planeKey(inputs)) {
     resetFrogs();
-    useGame.setState({ callouts: [], region: null });
+    useGame.setState({ callouts: [], outline: null });
   }
   useGame.setState({ inputs: next });
 }

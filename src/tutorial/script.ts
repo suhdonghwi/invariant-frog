@@ -92,14 +92,14 @@ export async function beat(
     spot?: Spot;
     settle?: number;
     callouts?: Game['callouts'];
-    region?: Game['region'];
+    outline?: Game['outline'];
     keep?: boolean;
     lines?: TutorialState['spotLines'];
     tone?: CaptionTone;
   } = {},
 ): Promise<void> {
   if (!opts.keep) {
-    useGame.setState({ callouts: opts.callouts ?? [], region: opts.region ?? null });
+    useGame.setState({ callouts: opts.callouts ?? [], outline: opts.outline ?? null });
     setTutorial({ spotLines: opts.lines ?? [] });
   }
   if (opts.callouts) cameraRig.include(opts.callouts.map((c) => [c.x, c.y] as const));
@@ -162,7 +162,7 @@ export function ask(gen: Token, text: string): Promise<boolean> {
       { label: messages().caption.yes, tone: 'yes' as const, onClick: () => settle(true) },
       { label: messages().caption.no, tone: 'no' as const, onClick: () => settle(false) },
     ];
-    useGame.setState({ caption: { text, tone: 'info', choices }, callouts: [], region: null });
+    useGame.setState({ caption: { text, tone: 'info', choices }, callouts: [], outline: null });
     setTutorial({ spotlight: null });
   });
 }
@@ -205,13 +205,13 @@ export interface StageOptions {
   rules: Rule[];
   nudge: string;
   seeThrough?: Partial<Record<Rule, string>>;
-  region?: Game['region'];
+  outline?: Game['outline'];
   onFail?: (rule: Rule) => void;
   onCheck?: (formula: string) => void;
 }
 
 export async function stage(gen: Token, o: StageOptions): Promise<boolean> {
-  useGame.setState({ callouts: [], region: o.region ?? null });
+  useGame.setState({ callouts: [], outline: o.outline ?? null });
   setTutorial({ hint: { ask: o.ask, nudge: o.nudge, shown: false } });
   say(o.ask, 'check');
   for (;;) {
@@ -224,7 +224,7 @@ export async function stage(gen: Token, o: StageOptions): Promise<boolean> {
     await waitCheck(gen);
     if (useSolver.getState().status === 'failed') continue;
     o.onCheck?.(useGame.getState().formulaText);
-    useGame.setState({ region: null });
+    useGame.setState({ outline: null });
     setTutorial({ spotlight: null });
     const stageRule = o.rules[o.rules.length - 1];
     const out = await checkAndPlay(
@@ -260,7 +260,7 @@ export async function demo(
 ): Promise<void> {
   const g = useGame.getState();
   const mine = opts.restore ?? g.formulaText;
-  useGame.setState({ busy: true, callouts: [], region: null });
+  useGame.setState({ busy: true, callouts: [], outline: null });
   try {
     void sendFrogsHome('seeThrough');
     say(messages().tutorial.trying(formula), null, 'muted');
@@ -285,7 +285,7 @@ export async function demo(
   gen.guard();
   if (out?.failing) await holdCaption(gen);
   void sendFrogsHome();
-  useGame.setState({ failMark: null, region: null });
+  useGame.setState({ failMark: null, outline: null });
   g.setFormula(mine);
   const back = await runChecker(rules);
   gen.guard();

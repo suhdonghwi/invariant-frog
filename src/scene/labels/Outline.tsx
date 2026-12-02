@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { useGame, type Region } from '../../game/store';
+import { useGame, type Outline } from '../../game/store';
 import { useExitFade, useLingering } from '../../hooks/presence';
 import { areaMask } from '../area/mask';
 import { GLSL_HEIGHT, instanced } from '../area/glsl';
@@ -69,7 +69,7 @@ void main() {
 }
 `;
 
-function regionMaterial(alpha: number) {
+function tileOutlineMaterial(alpha: number) {
   return new THREE.ShaderMaterial({
     vertexShader: vertex,
     fragmentShader: fragment,
@@ -79,33 +79,33 @@ function regionMaterial(alpha: number) {
   });
 }
 
-function useWake(region: Region | null) {
+function useWake(outline: Outline | null) {
   useEffect(() => {
-    if (region) wake(LINGER);
-  }, [region]);
+    if (outline) wake(LINGER);
+  }, [outline]);
 }
 
 const colors = (tones: Record<string, string>) => Object.fromEntries(Object.entries(tones).map(([k, v]) => [k, new THREE.Color(v)]));
 const RING = colors(RING_COLORS);
 const WASH = colors(WASH_COLORS);
 
-export function OutlineRegion() {
-  const { value: region, leaving } = useLingering(useGame((s) => s.region));
+export function TileOutline() {
+  const { value: outline, leaving } = useLingering(useGame((s) => s.outline));
   const win = useTileWindow();
-  const ring = useMemo(() => regionMaterial(RING_ALPHA), []);
-  const wash = useMemo(() => regionMaterial(WASH_ALPHA), []);
+  const ring = useMemo(() => tileOutlineMaterial(RING_ALPHA), []);
+  const wash = useMemo(() => tileOutlineMaterial(WASH_ALPHA), []);
   useEffect(() => () => (ring.dispose(), wash.dispose()), [ring, wash]);
   const exit = useExitFade(leaving);
   const [shown, setShown] = useState<{ id: string; t0: number } | null>(null);
-  if (region && region.id !== shown?.id) setShown({ id: region.id, t0: sceneNow() });
-  if (!region && shown) setShown(null);
+  if (outline && outline.id !== shown?.id) setShown({ id: outline.id, t0: sceneNow() });
+  if (!outline && shown) setShown(null);
   const t0 = shown?.t0 ?? 0;
   const plan = useMemo(() => {
-    if (!region) return null;
-    const tiles = region.tiles(win);
+    if (!outline) return null;
+    const tiles = outline.tiles(win);
     return { tiles };
-  }, [region, win]);
-  useWake(region);
+  }, [outline, win]);
+  useWake(outline);
   const geoms = useMemo(() => {
     if (!plan) return null;
     const { tiles } = plan;

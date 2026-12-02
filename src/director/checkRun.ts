@@ -24,7 +24,7 @@ export function cancelCheck() {
   abandonRun();
   clearTrace();
   void sendFrogsHome();
-  useGame.setState({ region: null, callouts: [], failMark: null });
+  useGame.setState({ outline: null, callouts: [], failMark: null });
 }
 
 function borrowCaption() {
@@ -90,7 +90,7 @@ export async function runChecker(rules: Rule[]): Promise<CheckResult | null> {
     const now = useGame.getState();
     return !control.cancelled && now.level === g.level && now.mode === g.mode && now.valid === inv;
   };
-  useGame.setState({ checking: true, verdicts: keep, pending: rules, failMark: null, region: null });
+  useGame.setState({ checking: true, verdicts: keep, pending: rules, failMark: null, outline: null });
   let res: CheckResult | null = null;
   try {
     const ctx = await loadSolver().catch(() => null);

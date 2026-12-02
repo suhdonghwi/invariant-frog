@@ -9,7 +9,7 @@ import { clamp01 } from '../easing';
 import { AtOrigin } from '../AtOrigin';
 import { uploadInstances } from '../instances';
 import { origin } from '../origin';
-import { APPEAR, ringPop } from '../labels/Region';
+import { APPEAR, ringPop } from '../labels/Outline';
 import { RING_ALPHA, RING_COLORS, ringGeometry, WASH_ALPHA, WASH_COLORS, washGeometry } from '../labels/markStyle';
 import { sceneNow } from '../sceneTime';
 import { frogWorld, leaveFade, type FrogSim } from './frogWorld';

@@ -10,7 +10,7 @@ import { HatchShells } from '../frogs/Hatch';
 import { HopArcs } from '../frogs/HopArcs';
 import { Callouts, FailMarker } from '../labels/Callouts';
 import { FrogTags } from '../labels/FrogTags';
-import { OutlineRegion } from '../labels/Region';
+import { TileOutline } from '../labels/Outline';
 import { HoverPreview } from './HoverPreview';
 import { useKeyboardCursor } from './keyboardCursor';
 
@@ -56,7 +56,7 @@ export function LevelScene() {
       <Fragment key={`labels:${level.id}`}>
         <FrogTags />
         <FailMarker />
-        <OutlineRegion />
+        <TileOutline />
         <Callouts />
       </Fragment>
     </>

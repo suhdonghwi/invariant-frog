@@ -87,7 +87,7 @@ function told(cex: Counterexample, area: string, note: string, broken: string): 
 
 export async function counterexample(tok: Token, cex: Counterexample, opts: CounterexampleOptions) {
   const L = currentLevel();
-  useGame.setState({ failMark: null, region: null });
+  useGame.setState({ failMark: null, outline: null });
   const say = messages().verdicts;
   const prefix = opts.prefix ?? '';
   const note = opts.note ?? (cex.far ? say.far : '');

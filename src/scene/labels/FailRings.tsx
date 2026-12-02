@@ -16,7 +16,7 @@ import { figureClip } from '../figureClip';
 import { origin } from '../origin';
 import { sceneNow, TIME_UNIFORM } from '../sceneTime';
 import { FADE_UNIFORMS, fadeRadius, GLSL_FADE } from '../shaders/fade';
-import { APPEAR, GLSL_RING_POP } from './Region';
+import { APPEAR, GLSL_RING_POP } from './Outline';
 import { RING_ALPHA, RING_COLORS, ringGeometry, WASH_ALPHA, WASH_COLORS, washGeometry } from './markStyle';
 
 

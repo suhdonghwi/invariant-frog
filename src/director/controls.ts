@@ -8,7 +8,7 @@ import { cameraRig, type Tile } from '../scene/cameraRig';
 import { frogWorld, HOP_GAP_MS, type FrogSim } from '../scene/frogs/frogWorld';
 import { sleep } from '../scene/sceneTime';
 import { firstEggTiles, hatch, HATCHED_MS, hopOn, RUN_BEATS, sceneBusy, sendFrogsHome, soleEgg, whileStepping } from './frogs';
-import { eggRegion } from './regions';
+import { eggOutline } from './outlines';
 import { begin, currentLevel, events, watchSequence } from './sequence';
 
 const EGG_POINT_REACH = 12;
@@ -35,7 +35,7 @@ function nothingToHop(f: FrogSim | undefined) {
   }
   const tile = nearestEgg(EGG_POINT_REACH) ?? firstEggTiles(1)[0];
   if (!tile) return;
-  useGame.setState({ region: { ...eggRegion('info'), id: 'pick-egg' }, callouts: [{ x: tile[0], y: tile[1], text: t().level.pickEgg, tone: 'info' }] });
+  useGame.setState({ outline: { ...eggOutline('info'), id: 'pick-egg' }, callouts: [{ x: tile[0], y: tile[1], text: t().level.pickEgg, tone: 'info' }] });
   cameraRig.include([tile]);
 }
 
@@ -95,7 +95,7 @@ export function pauseRun() {
 function pickEgg(s: State) {
   if (useGame.getState().mode === 'level') {
     void sendFrogsHome();
-    useGame.setState({ running: false, failMark: null, callouts: [], region: null });
+    useGame.setState({ running: false, failMark: null, callouts: [], outline: null });
   }
   hatch(s);
 }
