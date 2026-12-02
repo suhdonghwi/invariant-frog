@@ -1,7 +1,7 @@
 import { useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { COLORS } from '../constants';
 import { popIn } from '../easing';
 import { uploadInstances } from '../instances';

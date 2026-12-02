@@ -12,7 +12,7 @@ import { eggGeometry } from '../models';
 import { sceneNow, TIME_UNIFORM } from '../sceneTime';
 import { colorUniform, EGG_SHADOW_SIZE, GLSL_COMMON, GLSL_EGG_SHADOW, SHADOW_INK, stencilMark } from '../shaders/common';
 import { FADE_UNIFORMS, GLSL_FADE } from '../shaders/fade';
-import { areaMask, EGG } from './mask';
+import { regionMask, EGG } from './mask';
 import { useMaskTiles } from './maskTiles';
 import { EGG_REGROW, GLSL_APPEAR, GLSL_BACK, GLSL_HEIGHT, GLSL_SLOT, instanced, SLOT_DUR } from './glsl';
 import { GLSL_LAND, landUniforms } from './landBounce';
@@ -281,7 +281,7 @@ function EggField({ eggs, all, slots, base }: EggFieldProps) {
             uAppearCenter: { value: new THREE.Vector2(cameraRig.target().x - origin.x, -cameraRig.target().z - origin.y) },
             uTileShift: { value: new THREE.Vector2() },
             ...FADE_UNIFORMS,
-            ...areaMask.uniforms,
+            ...regionMask.uniforms,
             ...landUniforms(),
           },
         }),
@@ -295,7 +295,7 @@ function EggField({ eggs, all, slots, base }: EggFieldProps) {
         fragmentShader: shadowFragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { ...areaMask.uniforms, ...landUniforms(), uTileShift: material.uniforms.uTileShift, uTime: material.uniforms.uTime, uAppearT0: material.uniforms.uAppearT0, uAppearCenter: material.uniforms.uAppearCenter },
+        uniforms: { ...regionMask.uniforms, ...landUniforms(), uTileShift: material.uniforms.uTileShift, uTime: material.uniforms.uTime, uAppearT0: material.uniforms.uAppearT0, uAppearCenter: material.uniforms.uAppearCenter },
       }),
     [material],
   );

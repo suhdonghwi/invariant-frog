@@ -16,7 +16,7 @@ export interface Reveal {
   run: boolean;
   step: boolean;
   formula: boolean;
-  area: boolean;
+  region: boolean;
   lights: Rule[];
   awake: Rule[];
 }
@@ -31,7 +31,7 @@ const FULL_REVEAL: Reveal = {
   run: true,
   step: true,
   formula: true,
-  area: true,
+  region: true,
   lights: RULES,
   awake: RULES,
 };
@@ -46,7 +46,7 @@ export const EMPTY_REVEAL: Reveal = {
   run: false,
   step: false,
   formula: false,
-  area: false,
+  region: false,
   lights: [],
   awake: [],
 };
@@ -93,7 +93,7 @@ export interface Game {
   tutorial: TutorialState;
   inputHover: string | null;
   callouts: { x: number; y: number; frog?: number; text: string; tone: 'info' | 'good' | 'fail' }[];
-  region: Region | null;
+  outline: Outline | null;
   failMark: { x: number; y: number; label: string; t0: number; frog?: number; fail?: Expr } | null;
 
   openLevel(def: LevelDef, mode: 'level' | 'tutorial'): void;
@@ -107,15 +107,15 @@ export interface CodeCursor {
   loops: boolean | null;
 }
 
-export interface RegionTile {
+export interface OutlineTile {
   x: number;
   y: number;
   tone: 'info' | 'good' | 'fail';
 }
 
-export interface Region {
+export interface Outline {
   id: string;
-  tiles: (win: TileWindow) => RegionTile[];
+  tiles: (win: TileWindow) => OutlineTile[];
 }
 
 export interface TutorialState {
@@ -156,7 +156,7 @@ const FRESH = {
   pitfallMessage: null,
   failMark: null,
   callouts: [],
-  region: null,
+  outline: null,
   stepping: false,
   frogTags: false,
   tutorial: NO_TUTORIAL,

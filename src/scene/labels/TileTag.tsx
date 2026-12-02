@@ -2,7 +2,7 @@ import { useFrame } from '@react-three/fiber';
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useGame } from '../../game/store';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { useExitFade } from '../../hooks/presence';
 import { keepAlive } from '../awake';
 import { sceneNow } from '../sceneTime';
@@ -25,7 +25,7 @@ export function TileTag({ x, y, label, tone, pulse = false, leaving = false }: T
   const washRef = useRef<THREE.Mesh>(null);
   const t0 = useRef(sceneNow());
   const exit = useExitFade(leaving);
-  const [inRegion] = useState(() => !!useGame.getState().region?.tiles({ cx: x, cy: y, R: 0 }).length);
+  const [inOutline] = useState(() => !!useGame.getState().outline?.tiles({ cx: x, cy: y, R: 0 }).length);
   useEffect(() => (pulse ? keepAlive(() => !reducedMotion()) : undefined), [pulse]);
 
   useFrame(() => {
@@ -45,7 +45,7 @@ export function TileTag({ x, y, label, tone, pulse = false, leaving = false }: T
 
   return (
     <>
-      {!inRegion && (
+      {!inOutline && (
         <group ref={group}>
           <mesh ref={washRef} geometry={washGeometry} renderOrder={8}>
             <meshBasicMaterial color={WASH_COLORS[tone]} transparent opacity={0} depthWrite={false} />

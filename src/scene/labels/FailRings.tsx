@@ -5,10 +5,10 @@ import { useGame } from '../../game/store';
 import { useExitFade } from '../../hooks/presence';
 import type { Expr } from '../../lang/ast';
 import type { CompiledLevel } from '../../levels/level';
-import { MASK_SIZE } from '../area/glsl';
-import { areaMask, failMask, MASK_REACH } from '../area/mask';
-import { GLSL_MASK, instanced } from '../area/glsl';
-import { VisibleCells } from '../area/visibleCells';
+import { MASK_SIZE } from '../region/glsl';
+import { regionMask, failMask, MASK_REACH } from '../region/mask';
+import { GLSL_MASK, instanced } from '../region/glsl';
+import { VisibleCells } from '../region/visibleCells';
 import { AtOrigin } from '../AtOrigin';
 import { cameraRig } from '../cameraRig';
 import { SLAB_H } from '../constants';
@@ -16,7 +16,7 @@ import { figureClip } from '../figureClip';
 import { origin } from '../origin';
 import { sceneNow, TIME_UNIFORM } from '../sceneTime';
 import { FADE_UNIFORMS, fadeRadius, GLSL_FADE } from '../shaders/fade';
-import { APPEAR, GLSL_RING_POP } from './Region';
+import { APPEAR, GLSL_RING_POP } from './Outline';
 import { RING_ALPHA, RING_COLORS, ringGeometry, WASH_ALPHA, WASH_COLORS, washGeometry } from './markStyle';
 
 
@@ -106,7 +106,7 @@ export function FailRings({ level, fail, t0, leaving }: FailRingsProps) {
         fragmentShader: fragment,
         transparent: true,
         depthWrite: false,
-        uniforms: { ...shared, ...areaMask.uniforms, uAlpha: { value: alpha }, uColor: { value: new THREE.Color(color) } },
+        uniforms: { ...shared, ...regionMask.uniforms, uAlpha: { value: alpha }, uColor: { value: new THREE.Color(color) } },
       });
     return { ring: make(RING_ALPHA, RING_COLORS.fail), wash: make(WASH_ALPHA, WASH_COLORS.fail) };
   }, [shared]);

@@ -50,7 +50,7 @@ const tagShown = () =>
   });
 
 async function checkFormula(page: Page, formula: string, expect: 'fail' | 'success') {
-  const box = page.getByRole('textbox', { name: 'area' });
+  const box = page.getByRole('textbox', { name: 'region' });
   await box.fill(formula);
   await page.getByRole('button', { name: 'Check', exact: true }).click();
   await page.waitForFunction(tagShown, null, { timeout: CHECK_TIMEOUT });
@@ -63,7 +63,7 @@ async function level(page: Page) {
   await home(page);
   await page.getByRole('button', { name: 'Levels', exact: true }).click();
   await page.getByRole('button', { name: /Countdown/ }).click();
-  await page.getByRole('textbox', { name: 'area' }).waitFor();
+  await page.getByRole('textbox', { name: 'region' }).waitFor();
   await page.waitForFunction(() => window.__game.getState().mode === 'level');
   await checkFormula(page, 'i <= n', 'fail');
   await checkFormula(page, 'i >= 0', 'success');
@@ -74,7 +74,7 @@ async function levelSwitch(page: Page) {
   await home(page);
   await page.getByRole('button', { name: 'Levels', exact: true }).click();
   await page.getByRole('button', { name: /Biggest So Far/ }).click();
-  await page.getByRole('textbox', { name: 'area' }).fill('A[0] <= m');
+  await page.getByRole('textbox', { name: 'region' }).fill('A[0] <= m');
   await page.waitForTimeout(SETTLE_MS);
   await page.evaluate(() => window.__open('countdown'));
   await page.waitForFunction(() => window.__game.getState().level?.id === 'countdown');

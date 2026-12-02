@@ -31,7 +31,7 @@ Ask first: **why does this code run?** Because the user did something → event 
 
 - Subscribing to something with cleanup (prefer `useSyncExternalStore` for values).
 - Timers tied to what is on screen (an undo window, a "slow" spinner while checking).
-- Syncing an imperative system with the current props: the camera for the open level, the scene's stores for the displayed area, disposing three.js geometry and materials (`useEffect(() => () => geom.dispose(), [geom])`).
+- Syncing an imperative system with the current props: the camera for the open level, the scene's stores for the displayed region, disposing three.js geometry and materials (`useEffect(() => () => geom.dispose(), [geom])`).
 - Fetching for what is displayed, with an `ignore` flag in the cleanup against races.
 - `useLayoutEffect` only when the DOM must be measured or fixed before paint.
 

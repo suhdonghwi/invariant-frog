@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { cameraRig } from '../cameraRig';
 import { inFigureClip } from '../figureClip';
 import { viewRadius } from '../shaders/fade';
-import { areaMask, MASK_REACH, type MaskBit } from './mask';
+import { regionMask, MASK_REACH, type MaskBit } from './mask';
 
 const MIN_DRIFT = 8;
 const DRIFT_SHARE = 0.125;
@@ -27,10 +27,10 @@ export function useMaskTiles(bit: MaskBit): MaskTiles {
     const distance = cameraRig.distance();
     const s = seen.current;
     const zoomed = Math.abs(distance - s.distance) > s.distance * ZOOM_SHARE;
-    if (!zoomed && areaMask.revision === s.revision && Math.abs(cx - s.cx) <= s.drift && Math.abs(cy - s.cy) <= s.drift && R <= s.R && R >= s.R - 2 * s.drift) return;
+    if (!zoomed && regionMask.revision === s.revision && Math.abs(cx - s.cx) <= s.drift && Math.abs(cy - s.cy) <= s.drift && R <= s.R && R >= s.R - 2 * s.drift) return;
     const drift = Math.max(MIN_DRIFT, Math.round(R * DRIFT_SHARE));
-    seen.current = { revision: areaMask.revision, cx, cy, R: R + drift, drift, distance };
-    setFound({ tiles: areaMask.tilesWithin(bit, cx, cy, R + 2 * drift).filter(([x, y]) => inFigureClip(x, y)), cx, cy, distance });
+    seen.current = { revision: regionMask.revision, cx, cy, R: R + drift, drift, distance };
+    setFound({ tiles: regionMask.tilesWithin(bit, cx, cy, R + 2 * drift).filter(([x, y]) => inFigureClip(x, y)), cx, cy, distance });
   });
   return found;
 }

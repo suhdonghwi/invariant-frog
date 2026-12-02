@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { planeExists, type Inputs } from '../../levels/inputs';
 import type { CompiledLevel } from '../../levels/level';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { figureClip } from '../figureClip';
 import { AtOrigin } from '../AtOrigin';
 import { cameraRig } from '../cameraRig';

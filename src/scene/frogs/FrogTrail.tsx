@@ -3,7 +3,7 @@ import { useRef } from 'react';
 import type { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { useGame } from '../../game/store';
 import { planeKey } from '../../levels/inputs';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { hoverHop } from '../hover';
 import { COLORS } from '../constants';
 import { clamp01 } from '../easing';

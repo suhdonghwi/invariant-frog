@@ -4,7 +4,7 @@ import { RULES, type Rule } from '../checker/types';
 import { stepFrogs } from '../director/controls';
 import { hatch, HATCHED_MS, placeFrog, sendFrogsHome, testEggs } from '../director/frogs';
 import { playProof, previewHop } from '../director/seeThrough';
-import { eggRegion, endingsRegion, joinRegions } from '../director/regions';
+import { eggOutline, endingsOutline, joinOutlines } from '../director/outlines';
 import { resetFrogs } from '../director/reset';
 import type { Token } from '../director/sequence';
 import { useGame, type Reveal } from '../game/store';
@@ -38,13 +38,13 @@ export let learnerFormula = '';
 const witnessed = new Set<Rule>();
 const tried = new Set<string>();
 const sameFormula = (f: string) => f.replace(/\s+/g, '');
-let weakArea = '';
+let weakRegion = '';
 
 export function resetProgress() {
   learnerFormula = '';
   witnessed.clear();
   tried.clear();
-  weakArea = '';
+  weakRegion = '';
 }
 
 const upTo = (r: Rule): Rule[] => RULES.slice(0, RULES.indexOf(r) + 1);
@@ -56,15 +56,15 @@ const SHOW_RUN = { ...SHOW_STEP, run: true } as const;
 const SHOW_STOPS = { ...SHOW_RUN, stop: true, hover: true } as const;
 const SHOW_EGGS = { ...SHOW_STOPS, eggs: true } as const;
 const WORLD = { ...SHOW_EGGS, goals: true } as const;
-const DRAW = { ...WORLD, formula: true, area: true, lights: RULES };
+const DRAW = { ...WORLD, formula: true, region: true, lights: RULES };
 const AWAKE_INITIALIZATION = { ...DRAW, awake: upTo('initialization') };
 const AWAKE_MAINTENANCE = { ...DRAW, awake: upTo('maintenance') };
 const AWAKE_ALL = { ...DRAW, awake: RULES };
 export const BOARD: Tile[] = [[0, 0], [0, 4], [4, 4]];
 
 const EXAMPLE = { axes: true, stop: true, hover: true, eggs: true, goals: true } as const;
-const EXAMPLE_AREA = '0 <= x <= 4';
-const EXAMPLE_DRAWN = { ...EXAMPLE, area: true } as const;
+const EXAMPLE_REGION = '0 <= x <= 4';
+const EXAMPLE_DRAWN = { ...EXAMPLE, region: true } as const;
 const EXAMPLE_BOARD: Tile[] = [[0, 0], [0, 4], [5, 0], [5, 4]];
 
 const TESTED = Array.from({ length: 10 }, (_, n): [number, number] => [n, n]);
@@ -226,16 +226,16 @@ export const STEPS: Step[] = [
   {
     scene: { example: true, reveal: EXAMPLE, loop: true, focus: EXAMPLE_BOARD },
     run: (gen) =>
-      beat(gen, T().exArea, {
+      beat(gen, T().exRegion, {
         prepare: () => {
-          useGame.getState().setFormula(EXAMPLE_AREA);
+          useGame.getState().setFormula(EXAMPLE_REGION);
           useGame.getState().setReveal(EXAMPLE_DRAWN);
         },
         settle: ms(HOLD),
       }),
   },
   {
-    scene: { example: true, reveal: EXAMPLE_DRAWN, formula: EXAMPLE_AREA, focus: [...EXAMPLE_BOARD, [6, 0], [6, 3]] },
+    scene: { example: true, reveal: EXAMPLE_DRAWN, formula: EXAMPLE_REGION, focus: [...EXAMPLE_BOARD, [6, 0], [6, 3]] },
     run: (gen) =>
       beat(gen, T().exWhy, {
         callouts: [
@@ -246,19 +246,19 @@ export const STEPS: Step[] = [
       }),
   },
   {
-    scene: { example: true, reveal: EXAMPLE_DRAWN, formula: EXAMPLE_AREA, focus: EXAMPLE_BOARD },
+    scene: { example: true, reveal: EXAMPLE_DRAWN, formula: EXAMPLE_REGION, focus: EXAMPLE_BOARD },
     run: (gen) =>
       beat(gen, T().exEndings, {
-        region: endingsRegion('good'),
+        outline: endingsOutline('good'),
         callouts: [{ x: 4, y: 3, text: T().exEndingTag, tone: 'good' }],
       }),
   },
   {
-    scene: { example: true, reveal: EXAMPLE_DRAWN, formula: EXAMPLE_AREA, focus: EXAMPLE_BOARD },
+    scene: { example: true, reveal: EXAMPLE_DRAWN, formula: EXAMPLE_REGION, focus: EXAMPLE_BOARD },
     run: (gen) =>
       beat(gen, T().exRules, {
         label: T().backToOurs,
-        region: joinRegions('eggs-endings', eggRegion('good'), endingsRegion('good')),
+        outline: joinOutlines('eggs-endings', eggOutline('good'), endingsOutline('good')),
         callouts: [
           { x: 0, y: 2, text: holds().initialization, tone: 'good' },
           { x: 4, y: 3, text: holds().exit, tone: 'good' },
@@ -294,7 +294,7 @@ export const STEPS: Step[] = [
       useGame.getState().setReveal(AWAKE_INITIALIZATION);
       await passStage(gen, 'initialization', {
         ask: T().askInitialization,
-        region: eggRegion('info'),
+        outline: eggOutline('info'),
         nudge: T().nudgeInitialization,
       });
     },
@@ -352,17 +352,17 @@ export const STEPS: Step[] = [
     scene: { reveal: AWAKE_MAINTENANCE, formula: 'learner', focus: BOARD },
     run: async (gen) => {
       await beat(gen, T().leadExit, {
-        region: endingsRegion('info'),
+        outline: endingsOutline('info'),
         prepare: resetFrogs,
       });
       useGame.getState().setReveal(AWAKE_ALL);
-      weakArea = '';
+      weakRegion = '';
       await passStage(gen, 'exit', {
         ask: T().askExit,
         nudge: T().nudgeExit,
         seeThrough: { maintenance: T().seeThroughMaintenance, exit: T().objection },
         onFail: (r) => {
-          if (r === 'exit' && !weakArea) weakArea = mine();
+          if (r === 'exit' && !weakRegion) weakRegion = mine();
         },
       });
     },
@@ -373,7 +373,7 @@ export const STEPS: Step[] = [
       witness(gen, 'exit', 'i >= 0', {
         question: T().questionExit,
         afterDemo: T().afterDemoExit(mine()),
-        afterOwn: T().afterOwnExit(weakArea || '`i >= 0`', mine()),
+        afterOwn: T().afterOwnExit(weakRegion || '`i >= 0`', mine()),
         seeThrough: T().objectionDemo,
       }),
   },

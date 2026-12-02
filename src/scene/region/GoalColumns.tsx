@@ -8,7 +8,7 @@ import { sceneNow, TIME_UNIFORM } from '../sceneTime';
 import { goalEvents } from '../tileEvents';
 import { stencilSkip } from '../shaders/common';
 import { GLSL_GOAL_PULSE } from '../shaders/goal';
-import { areaMask, GOAL } from './mask';
+import { regionMask, GOAL } from './mask';
 import { useMaskTiles } from './maskTiles';
 import { GLSL_HEIGHT, instanced } from './glsl';
 import { GLSL_LAND, landUniforms } from './landBounce';
@@ -85,7 +85,7 @@ export function GoalColumns() {
             uAppearT0: { value: sceneNow() },
             uTileShift: { value: new THREE.Vector2() },
             uEvents: goalEvents.at,
-            ...areaMask.uniforms,
+            ...regionMask.uniforms,
             ...landUniforms(),
           },
         }),

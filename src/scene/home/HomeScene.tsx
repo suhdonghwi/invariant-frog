@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { Inputs } from '../../levels/inputs';
 import { compileFormula, compileLevel, type Formula } from '../../levels/level';
-import { AreaLayer } from '../area/AreaLayer';
+import { RegionLayer } from '../region/RegionLayer';
 import { Floor } from '../floor/Floor';
 import { Frogs } from '../frogs/Frogs';
 import { frogWorld, yawToward } from '../frogs/frogWorld';
@@ -37,13 +37,13 @@ function edgePath({ x0, y0, w, h }: typeof RING): [number, number][] {
 }
 const PATH = edgePath(RING);
 
-function ringArea({ x0, y0, w, h }: typeof RING): Formula {
+function ringRegion({ x0, y0, w, h }: typeof RING): Formula {
   const [x1, y1] = [x0 + w - 1, y0 + h - 1];
   const f = compileFormula(DIAGONAL, `${x0} <= x <= ${x1} && ${y0} <= y <= ${y1} && (x == ${x0} || x == ${x1} || y == ${y0} || y == ${y1})`);
   if (!f.ok) throw f.error;
   return f;
 }
-const AREA = ringArea(RING);
+const REGION = ringRegion(RING);
 const NO_INPUTS: Inputs = {};
 
 export function HomeScene() {
@@ -94,7 +94,7 @@ export function HomeScene() {
   return (
     <group>
       <Floor level={DIAGONAL} inputs={NO_INPUTS} fadeIn={HOME_FLOOR_IN} showAxes={false} />
-      <AreaLayer level={DIAGONAL} inputs={NO_INPUTS} area={AREA} dim={false} showStop showGoal showEggs={false} silent />
+      <RegionLayer level={DIAGONAL} inputs={NO_INPUTS} region={REGION} dim={false} showStop showGoal showEggs={false} silent />
       <StartEggs eggs={eggs} />
       <Frogs />
       <HatchShells />

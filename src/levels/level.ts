@@ -133,7 +133,7 @@ export type FormulaResult = ({ ok: true } & Formula) | { ok: false; error: LangE
 export function compileFormula(level: CompiledLevel, text: string): FormulaResult {
   try {
     const expr = parseFormula(text);
-    checkCondition(expr, level.scope, text, t().langErrors.anArea);
+    checkCondition(expr, level.scope, text, t().langErrors.aRegion);
     return { ok: true, expr, fast: compileFast(expr), text };
   } catch (e) {
     if (e instanceof LangError) return { ok: false, error: e, text };

@@ -59,7 +59,7 @@ describe('arrays and quantifiers', () => {
   it('evaluates forall and exists the same way exactly and fast', () => {
     for (const f of ['forall 0 <= k < i: A[k] <= 3', 'forall 0 <= k < n: A[k] <= 3', 'exists 0 <= k < n: A[k] == 4', 'exists 0 <= k < i: A[k] == 4', 'forall 0 <= j <= k < n: A[j] <= A[k]', 'forall 0 <= j < k < 2: A[j] >= A[k]']) {
       const e = parseFormula(f);
-      checkCondition(e, scope, f, 'an area');
+      checkCondition(e, scope, f, 'a region');
       expect(compileFast(e)({ A: [3, 1, 4], n: 3, i: 2 }), f).toBe(evaluate(e, s));
     }
     expect(evaluate(parseFormula('forall 0 <= k < i: A[k] <= 3'), s)).toBe(true);
@@ -68,7 +68,7 @@ describe('arrays and quantifiers', () => {
     expect(evaluate(parseFormula('forall 0 <= j < k < 2: A[j] >= A[k]'), s)).toBe(true);
   });
   it('type-checks arrays', () => {
-    const bad = (src: string, re: RegExp) => expect(() => checkCondition(parseFormula(src), scope, src, 'an area')).toThrow(re);
+    const bad = (src: string, re: RegExp) => expect(() => checkCondition(parseFormula(src), scope, src, 'a region')).toThrow(re);
     bad('A > 0', /is an array/);
     bad('n[0] > 0', /not an array/);
     bad('forall 0 <= i < n: A[i] > 0', /already a name/);
@@ -91,7 +91,7 @@ describe('quantifier ranges', () => {
   ]);
   const s = { A: [3n, 1n, 4n], n: 3n, i: 2n, m: 5n };
   const fs = { A: [3, 1, 4], n: 3, i: 2, m: 5 };
-  const check = (src: string) => checkCondition(parseFormula(src), scope, src, 'an area');
+  const check = (src: string) => checkCondition(parseFormula(src), scope, src, 'a region');
   it('refuses constant ranges too wide to check', () => {
     expect(() => check('forall 0 <= k < 200000: A[k] <= m')).toThrow(/too wide/);
     expect(() => check('forall -5000 <= k <= 5000: A[k] <= m')).toThrow(/too wide/);
@@ -152,15 +152,15 @@ describe('types', () => {
   ]);
   it('explains number-vs-condition', () => {
     const src = 'x + y';
-    expect(() => checkCondition(parseFormula(src), scope, src, 'an area')).toThrow(/Did you mean `x \+ y == 0`/);
+    expect(() => checkCondition(parseFormula(src), scope, src, 'a region')).toThrow(/Did you mean `x \+ y == 0`/);
   });
   it('only divides by positive literals', () => {
     const src = 'x % y == 0';
-    expect(() => checkCondition(parseFormula(src), scope, src, 'an area')).toThrow(/positive number/);
+    expect(() => checkCondition(parseFormula(src), scope, src, 'a region')).toThrow(/positive number/);
   });
   it('rejects unknown names', () => {
     const src = 'z > 0';
-    expect(() => checkCondition(parseFormula(src), scope, src, 'an area')).toThrow(/Unknown name 'z'/);
+    expect(() => checkCondition(parseFormula(src), scope, src, 'a region')).toThrow(/Unknown name 'z'/);
   });
 });
 
@@ -176,7 +176,7 @@ describe('integer semantics', () => {
 function slip(src: string, scope?: Scope): LangError {
   try {
     const e = parseFormula(src);
-    if (scope) checkCondition(e, scope, src, 'an area');
+    if (scope) checkCondition(e, scope, src, 'a region');
   } catch (err) {
     if (err instanceof LangError) return err;
     throw err;

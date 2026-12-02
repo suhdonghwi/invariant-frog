@@ -5,7 +5,7 @@ import { startInputs, withLengths, type Inputs } from '../src/levels/inputs';
 import { compileFormula, compileLevel, type CompiledLevel } from '../src/levels/level';
 import { levelGlsl } from '../src/scene/floor/levelGlsl';
 
-type Area = (t: { x: number; y: number }) => boolean;
+type Region = (t: { x: number; y: number }) => boolean;
 
 function asJs(glsl: string): string {
   return glsl
@@ -19,18 +19,18 @@ function asJs(glsl: string): string {
     .replace(/\(([\w.-]+) \* ([\w.-]+)\)/g, 'Math.imul($1, $2)');
 }
 
-function shaderArea(level: CompiledLevel, text: string, inputs: Inputs): Area {
+function shaderRegion(level: CompiledLevel, text: string, inputs: Inputs): Region {
   const f = compileFormula(level, text);
   if (!f.ok) throw f.error;
-  const js = asJs(levelGlsl(level, { area: f.expr }));
+  const js = asJs(levelGlsl(level, { region: f.expr }));
   const args: Record<string, unknown> = { min: Math.min, max: Math.max, abs: Math.abs, int: Math.trunc, float: Number, floor: Math.floor, uExists: true };
   for (const n of level.offAxis) args[level.arrays[n] ? `uArr_${n}` : `uIn_${n}`] = inputs[n];
   for (const [a, len] of Object.entries(level.arrays)) args[`uIn_${len}`] = (inputs[a] as number[]).length;
   const names = Object.keys(args);
-  return new Function(...names, `${js}\nreturn L_area;`)(...names.map((n) => args[n])) as Area;
+  return new Function(...names, `${js}\nreturn L_region;`)(...names.map((n) => args[n])) as Region;
 }
 
-function cpuArea(level: CompiledLevel, text: string, inputs: Inputs): Area {
+function cpuRegion(level: CompiledLevel, text: string, inputs: Inputs): Region {
   const f = compileFormula(level, text);
   if (!f.ok) throw f.error;
   return ({ x, y }) => f.fast({ ...inputs, [level.view.x]: x, [level.view.y]: y } as FastState) === true;
@@ -41,8 +41,8 @@ const level = (id: string) => compileLevel(allLevels.find((l) => l.id === id)!);
 function agree(id: string, text: string, tiles: [number, number][], inputs?: Inputs) {
   const lvl = level(id);
   const ins = withLengths(lvl, inputs ?? startInputs(lvl));
-  const gpu = shaderArea(lvl, text, ins);
-  const cpu = cpuArea(lvl, text, ins);
+  const gpu = shaderRegion(lvl, text, ins);
+  const cpu = cpuRegion(lvl, text, ins);
   for (const [x, y] of tiles) expect(gpu({ x, y }), `${text} at (${x}, ${y})`).toBe(cpu({ x, y }));
 }
 
@@ -57,7 +57,7 @@ const rand = random(7);
 const small = (r: number) => Math.round((rand() * 2 - 1) * r);
 const tiles = (r: number, count = 300) => Array.from({ length: count }, () => [small(r), small(r)] as [number, number]);
 
-describe('the drawn area matches the checked one', () => {
+describe('the drawn region matches the checked one', () => {
   it('on random small tiles', () => {
     agree('countdown', '0 <= i <= n && i % 3 != 1', tiles(40));
     agree('countdown', 'i / 3 >= n / 2 - 4 || i * n > 20', tiles(40));

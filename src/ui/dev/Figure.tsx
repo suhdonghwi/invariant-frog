@@ -17,7 +17,7 @@ interface FigureDef {
   level: LevelDef;
   box: ClipBox;
   frog?: { tile: Tile; hops: number };
-  area?: string;
+  region?: string;
   check?: string;
   example?: Tile;
   bare?: boolean;
@@ -34,11 +34,11 @@ const IN_OVERSHOOT = 'i >= 0 && i <= 5 && n <= 2';
 export const FIGURES: Record<string, FigureDef> = {
   a: { level: tutorialLevel, box: STATES, frog: { tile: [0, 2], hops: 2 }, bare: true },
   b: { level: tutorialLevel, box: STATES, frog: { tile: [0, 2], hops: 2 } },
-  c: { level: tutorialLevel, box: STATES, frog: { tile: [0, 2], hops: 2 }, area: `i <= n && ${IN_STATES}` },
-  'overshoot-init': { level: overshoot, box: OVERSHOOT, check: 'i == n', area: `i == n && ${IN_OVERSHOOT}` },
-  'overshoot-maint': { level: overshoot, box: OVERSHOOT, check: 'i <= n', example: [0, 2], area: `i <= n && ${IN_OVERSHOOT}` },
-  'overshoot-exit': { level: overshoot, box: OVERSHOOT, check: 'i <= n + 3', area: `i <= n + 3 && ${IN_OVERSHOOT}` },
-  'overshoot-pass': { level: overshoot, box: OVERSHOOT, check: 'i <= n + 2', area: `i <= n + 2 && ${IN_OVERSHOOT}` },
+  c: { level: tutorialLevel, box: STATES, frog: { tile: [0, 2], hops: 2 }, region: `i <= n && ${IN_STATES}` },
+  'overshoot-init': { level: overshoot, box: OVERSHOOT, check: 'i == n', region: `i == n && ${IN_OVERSHOOT}` },
+  'overshoot-maint': { level: overshoot, box: OVERSHOOT, check: 'i <= n', example: [0, 2], region: `i <= n && ${IN_OVERSHOOT}` },
+  'overshoot-exit': { level: overshoot, box: OVERSHOOT, check: 'i <= n + 3', region: `i <= n + 3 && ${IN_OVERSHOOT}` },
+  'overshoot-pass': { level: overshoot, box: OVERSHOOT, check: 'i <= n + 2', region: `i <= n + 2 && ${IN_OVERSHOOT}` },
 };
 
 const SETTLE_MS = 2500;
@@ -81,7 +81,7 @@ export function Figure() {
         for (let k = 0; k < fig.frog.hops; k++) await stepFrogs();
       }
       if (fig.bare) useGame.getState().setReveal({ eggs: false, stop: false, goals: false });
-      if (fig.area) useGame.getState().setFormula(fig.area);
+      if (fig.region) useGame.getState().setFormula(fig.region);
       if (fig.check) await playFirstFailure(fig.check, fig.example);
       // The see-through frog stands alone on its tile: an egg there would
       // read as a frog that hatched from it.

@@ -1,7 +1,7 @@
 import { Fragment, useEffect } from 'react';
 import { clickTile, tileClickable } from '../../director/controls';
 import { useGame } from '../../game/store';
-import { AreaLayer } from '../area/AreaLayer';
+import { RegionLayer } from '../region/RegionLayer';
 import { cameraRig } from '../cameraRig';
 import { Floor } from '../floor/Floor';
 import { Frogs } from '../frogs/Frogs';
@@ -10,7 +10,7 @@ import { HatchShells } from '../frogs/Hatch';
 import { HopArcs } from '../frogs/HopArcs';
 import { Callouts, FailMarker } from '../labels/Callouts';
 import { FrogTags } from '../labels/FrogTags';
-import { OutlineRegion } from '../labels/Region';
+import { TileOutline } from '../labels/Outline';
 import { HoverPreview } from './HoverPreview';
 import { useKeyboardCursor } from './keyboardCursor';
 
@@ -39,10 +39,10 @@ export function LevelScene() {
         onTile={clickTile}
         clickable={tileClickable}
       />
-      <AreaLayer
+      <RegionLayer
         level={level}
         inputs={inputs}
-        area={reveal.area ? valid : null}
+        region={reveal.region ? valid : null}
         dim={formula !== null && !formula.ok}
         showStop={reveal.stop}
         showGoal={reveal.goals}
@@ -56,7 +56,7 @@ export function LevelScene() {
       <Fragment key={`labels:${level.id}`}>
         <FrogTags />
         <FailMarker />
-        <OutlineRegion />
+        <TileOutline />
         <Callouts />
       </Fragment>
     </>

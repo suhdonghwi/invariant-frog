@@ -39,7 +39,7 @@ function restore(scene: Scene) {
     reveal: { ...EMPTY_REVEAL, ...scene.reveal },
     frogTags: !!scene.tags,
     callouts: [],
-    region: null,
+    outline: null,
     tutorial: NO_TUTORIAL,
     verdicts: {},
   });
@@ -55,7 +55,7 @@ function crossTo(gen: Token, scene: Scene): Promise<void> {
       if (gen.alive) restore(scene);
       settle();
     };
-    useGame.setState({ callouts: [], region: null, failMark: null });
+    useGame.setState({ callouts: [], outline: null, failMark: null });
     setTutorial({ spotlight: null });
     if (!switchScene(go)) go();
   });
@@ -96,7 +96,7 @@ export function startTutorial(finish: () => void, from = 0) {
 
 export function stopTutorial() {
   newGeneration();
-  useGame.setState({ region: null, tutorial: NO_TUTORIAL });
+  useGame.setState({ outline: null, tutorial: NO_TUTORIAL });
 }
 
 function noteShown() {

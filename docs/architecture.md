@@ -42,7 +42,7 @@ which feeds:
   counterexample;
 - **GLSL** for the floor (visual only). It walks a quantifier the way the
   interpreter's fast path does, with the same step budget (`EVAL_BUDGET`): a
-  tile whose formula runs out of steps is off the area in both. Division by a
+  tile whose formula runs out of steps is outside the region in both. Division by a
   literal rounds down exactly. Values are 32-bit: literals past ±2³¹−1 are
   clamped and sums and products wrap, so a tile whose values overflow can be
   drawn wrong.
@@ -56,8 +56,8 @@ the tests are the safety net.
   Store actions exist only where there is logic.
 - **Per-frame scene data lives outside the store**, in plain module objects
   read in `useFrame`. Never put per-frame data in zustand.
-- **Slab height has one source: the area's formula.** Nothing lists the tiles
-  of the area; the GPU and the CPU each evaluate the same formula.
+- **Slab height has one source: the region's formula.** Nothing lists the tiles
+  of the region; the GPU and the CPU each evaluate the same formula.
 
 ## Time
 
@@ -109,7 +109,7 @@ the tests are the safety net.
   frames (`scene/Resolution.tsx`).
 - The floor is **one shader plane**, evaluated per pixel, so it is truly
   infinite.
-- **Slabs are one instanced grid centred on the camera**, so the area reaches
+- **Slabs are one instanced grid centred on the camera**, so the region reaches
   the horizon at any zoom.
 - **Eggs take their detail from their size on screen**, and only eggs inside a
   slightly widened view are drawn.

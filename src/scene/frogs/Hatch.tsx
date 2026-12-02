@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useGame } from '../../game/store';
 import { planeKey } from '../../levels/inputs';
-import { field } from '../area/field';
+import { field } from '../region/field';
 import { AtOrigin } from '../AtOrigin';
 import { wake } from '../awake';
 import { uploadInstances } from '../instances';

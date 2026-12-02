@@ -6,16 +6,16 @@ What the game teaches and the rules of its world.
 
 A program's **state space** is an endless plane of tiles; each tile is one
 program state. Running the program is a **frog** hopping between tiles, one hop
-per loop iteration. The learner writes a formula describing an **area** of the
+per loop iteration. The learner writes a formula describing a **region** of the
 plane (the loop invariant), and **Check** tests it against three rules:
 
 | Rule | Formal | Learner-facing wording |
 |---|---|---|
-| **Initialization** | `pre ⇒ Inv` (after the initialisation code) | Every egg is on the area. |
-| **Maintenance** | `Inv ∧ guard ⇒ Inv[body]` | Every hop lands on the area. |
-| **Exit** | `Inv ∧ ¬guard ⇒ post` | Every stop on the area is a goal. |
+| **Initialization** | `pre ⇒ Inv` (after the initialisation code) | Every egg is in the region. |
+| **Maintenance** | `Inv ∧ guard ⇒ Inv[body]` | Every hop lands in the region. |
+| **Exit** | `Inv ∧ ¬guard ⇒ post` | Every stop in the region is a goal. |
 
-The area is a **claim**: every frog is always somewhere on it. Initialization
+The region is a **claim**: every frog is always somewhere in it. Initialization
 and Maintenance make the claim true; Exit makes it strong enough. If all three
 hold, every frog that stops, for every input, stops on a goal.
 
@@ -34,25 +34,25 @@ bound*.
 |---|---|
 | Program state | A tile |
 | One loop iteration | One frog hop (never per statement: the invariant only matters at the loop head) |
-| Loop guard false | The **stop** region: striped tiles |
+| Loop guard false | The **stop** tiles, striped |
 | States the precondition allows (after init code) | **Eggs**; real frogs hatch from them |
 | States the precondition rules out | Faint ghost tiles |
-| Postcondition | **Goal** pools, shown only in the stop region |
-| Loop invariant | The learner's **area**, raised as blue slabs |
+| Postcondition | **Goal** pools, shown only on the stop tiles |
+| Loop invariant | The learner's **region**, raised as blue slabs |
 | An input the loop never changes | A **plane** per value, picked in the inputs card |
 
 **Visual language.** Everything the level fixes is grayscale; the learner's
-area is the only saturated surface. Other colours are reserved: real frogs
+region is the only saturated surface. Other colours are reserved: real frogs
 green, the checker's frogs pale blue, goals amber, and red only for failures.
 Each idea has one channel, and channels stack without changing each other:
-the area is height and blue, the stop region is stripes, a goal is a pool.
+the region is height and blue, a stop tile is stripes, a goal is a pool.
 A ringed tile takes a deep shade of its tag's colour (dark slate for a plain
 pointer), the same on the floor and on a slab: a brighter ring would match the
 slab's lightness and blur. The paper's grayscale figures use the same rings.
 
-Goals are drawn only in the stop region, because Exit reads the postcondition
+Goals are drawn only on the stop tiles, because Exit reads the postcondition
 only there. Drawn everywhere, they would invite the learner to copy the
-postcondition as the area.
+postcondition as the region.
 
 ## See-through frogs
 
@@ -63,7 +63,7 @@ frog here would go rather than running one.
 
 The most common objection is *"that frog could never actually be there!"* The
 checker can't run real frogs, because where they go is exactly what is being
-proved. The area claims a frog could be on any of its tiles, so the checker
+proved. The region claims a frog could be on any of its tiles, so the checker
 asks of every tile: if a frog were here, where would it land? If you don't
 want a frog there, shrink the claim. That is **strengthening**.
 
@@ -80,14 +80,14 @@ The game never leads with the rules; each is met as a picture first:
 
 1. **Testing looks convincing**: run the frogs; every one reaches a goal.
 2. **Testing can't be enough**: zoom out; the eggs never end.
-3. **What an invariant is for**: a different loop with a fixed area. Bad
-   stops are off the area and the only stops on it are goals, so if the claim
+3. **What an invariant is for**: a different loop with a fixed region. Bad
+   stops are outside the region and the only stops in it are goals, so if the claim
    is true a frog can only stop on a goal. That argument never followed a frog,
    which is why it survives endless eggs.
 4. **Each rule on our loop**: the picture and the plain sentence, then the
-   learner checks their own area, and a what-if shows the rule's typical
+   learner checks their own region, and a what-if shows the rule's typical
    failure.
-5. **Induction, shown with one frog**: it starts on the area, every hop lands
+5. **Induction, shown with one frog**: it starts in the region, every hop lands
    on it again, so it never leaves; when it stops, is that a goal?
 
 ## Planes and inputs
@@ -127,7 +127,7 @@ every input not on an axis; changing one switches the plane.
 
 ## The formula language
 
-The area is one text box; its language is the expression part of the program
+The region is one text box; its language is the expression part of the program
 language.
 
 - Integers and booleans, strictly typed: a number is not a condition.
@@ -176,12 +176,12 @@ detour through an **example**: frogs hop straight right to a column of goals,
 inside a fixed endless strip.
 
 - **Progressive reveal**: a bare plane and one frog first, then the code, the
-  stop region, eggs, goals, a test of ten eggs, the example, and finally the
+  stop tiles, eggs, goals, a test of ten eggs, the example, and finally the
   formula box.
-- **The example is shown, not solved.** Its area is fixed and its code hidden.
-- **An endless region is drawn endless**, fading into the horizon.
+- **The example is shown, not solved.** Its region is fixed and its code hidden.
+- **What is endless is drawn endless**, fading into the horizon.
 - **Any formula is a valid move.** Each of three stages asks for one rule's
-  worth of area; the story branches on which rule failed, never on what was
+  worth of region; the story branches on which rule failed, never on what was
   typed. The learner is never asked for "the invariant": it emerges by
   strengthening.
 - **Every failure is witnessed**, by the learner's own formula or else by a
@@ -201,10 +201,10 @@ inside a fixed endless strip.
 | Stop tiles where the postcondition holds | **goals** | 목표 |
 | Loop guard false | the loop **stops** here | 멈춘다 |
 | A tile where the loop stops | a **stop** | 멈추는 곳 |
-| The learner's formula | the **area**; it is the **loop invariant** | 영역, 루프 불변식 |
+| The learner's formula | the **region**; it is the **loop invariant** | 영역, 루프 불변식 |
 | Raised tiles | **slabs** | 블록 |
-| A state placed to test the area's claim | a **see-through frog** | 반투명 개구리 |
-| What an area says | a **claim** | 주장 |
+| A state placed to test the region's claim | a **see-through frog** | 반투명 개구리 |
+| What a region says | a **claim** | 주장 |
 | Passes Initialization and Maintenance | an **invariant** | 불변식 |
 | Also passes Exit | **strong enough** | 충분히 강한 |
 | Fails Exit | **too weak** | 너무 약한 |

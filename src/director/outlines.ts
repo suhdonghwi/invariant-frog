@@ -1,12 +1,12 @@
-import { useGame, type Region, type RegionTile } from '../game/store';
+import { useGame, type Outline, type OutlineTile } from '../game/store';
 import { eggsNear, tilesNear } from '../levels/tiles';
 
-export function eggRegion(tone: RegionTile['tone']): Region {
+export function eggOutline(tone: OutlineTile['tone']): Outline {
   const { level, inputs } = useGame.getState();
   return { id: `eggs-${tone}`, tiles: (win) => eggsNear(level!, inputs, win.cx, win.cy, win.R).map(([x, y]) => ({ x, y, tone })) };
 }
 
-export function endingsRegion(tone: RegionTile['tone']): Region {
+export function endingsOutline(tone: OutlineTile['tone']): Outline {
   const { level, inputs, valid } = useGame.getState();
   const L = level!;
   return {
@@ -15,6 +15,6 @@ export function endingsRegion(tone: RegionTile['tone']): Region {
   };
 }
 
-export function joinRegions(id: string, ...parts: Region[]): Region {
+export function joinOutlines(id: string, ...parts: Outline[]): Outline {
   return { id, tiles: (win) => parts.flatMap((p) => p.tiles(win)) };
 }
