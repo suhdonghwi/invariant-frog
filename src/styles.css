@@ -11,6 +11,9 @@
   @media (max-aspect-ratio: 11/10) {
     @slot;
   }
+  @media (max-aspect-ratio: 5/4) and (min-height: 720.02px) {
+    @slot;
+  }
 }
 
 @custom-variant short (@media (max-height: 500px) and (min-aspect-ratio: 3/2));
