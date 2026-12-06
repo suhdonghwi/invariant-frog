@@ -23,6 +23,7 @@ export function HomeOverlay() {
           compact ? BACKDROP : `narrow:justify-end ${WASH}`
         } ${dim}`}
       >
+        <div data-frame className="absolute inset-y-0 left-0 w-(--copy-end) narrow:hidden" />
         <HeroCopy behind={picking} />
       </div>
       <div

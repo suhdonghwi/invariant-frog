@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 // the same queries as the custom variants in styles.css
 export const COMPACT = '(max-width: 639.98px), (max-height: 500px) and (min-aspect-ratio: 3/2)';
 
-export const NARROW_HOME = '(max-width: 768px) and (min-height: 500.02px), (max-width: 768px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 11/10)';
+export const NARROW_HOME = '(max-width: 768px) and (min-height: 500.02px), (max-width: 768px) and (max-aspect-ratio: 3/2), (max-aspect-ratio: 11/10), (max-aspect-ratio: 5/4) and (min-height: 720.02px)';
 
 export const COMPACT_HOME = '(max-aspect-ratio: 11/10) and (max-height: 720px)';
 
